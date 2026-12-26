@@ -68,6 +68,17 @@ network-free, but the site list and scores still require data; it is not an
 offline site database, chart, or navigation instrument. The mobile site map
 also does not request phone location.
 
+A rain-cloud button on the mobile map, on both iPhone and Android, can overlay
+National Weather Service radar around the selected launch site. The overlay is
+labeled with the time of the radar picture and can replay the last 90 minutes.
+Everything outside the radar picture is shaded gray, and a picture older than
+30 minutes is removed until a newer one downloads, so the map reports radar as
+unavailable rather than implying clear weather. Radar cannot see far offshore;
+no color offshore does not mean no rain. Radar needs a connection to fetch each
+new picture. Its requests carry the selected launch site's position rounded to
+half a degree, never the phone's GPS position. Like any map layer, radar is
+context only: it does not establish that a site is safe.
+
 ## Reports, species, and regulations
 
 A signed-in user can submit a site-detail **Community Report** with a 1–5

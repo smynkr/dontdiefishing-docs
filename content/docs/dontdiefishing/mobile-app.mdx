@@ -54,10 +54,20 @@ When the phase-one Map feature is enabled, the map:
 - opens site detail when a marker is selected; and
 - uses a plain, network-free background without nautical tile sources.
 
-The map still fetches the catalog, saved-site state, coordinates, and scores.
-It does not use phone GPS to center the view, and it is not an offline catalog,
-marine chart, or navigation instrument. A load or renderer failure provides an
-error/retry or return state.
+A rain-cloud button toggles an optional weather-radar overlay on both iPhone
+and Android. It shows National Weather Service radar around the selected
+launch site, labeled with the time of the radar picture, and can replay the
+last 90 minutes. Areas outside the radar picture are shaded gray, and a
+picture older than 30 minutes is removed until a newer one downloads, so the
+overlay reports "Radar unavailable" instead of implying clear weather. Radar
+cannot see far offshore; no color offshore does not mean no rain. The radar
+request carries the selected launch site's coordinates rounded to half a
+degree, not the phone's position.
+
+The map still fetches the catalog, saved-site state, coordinates, and scores,
+plus radar pictures while the overlay is on. It does not use phone GPS to
+center the view, and it is not an offline catalog, marine chart, or navigation
+instrument. A load or renderer failure provides an error/retry or return state.
 
 ## Trips, tracks, and Settings
 
