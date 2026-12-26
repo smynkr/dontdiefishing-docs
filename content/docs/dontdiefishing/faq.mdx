@@ -43,9 +43,12 @@ not require a location-permission fallback to continue browsing.
 ### What happens if I deny location permission?
 
 Mobile GPS track recording requires foreground location permission. Background
-access is optional: if you deny it, foreground recording can continue, but the
-background task cannot. If foreground access is denied, track recording cannot
-start; grant it in device settings before trying again. See [GPS tracks](/dontdiefishing/tracks).
+access is optional. On iPhone, denying it keeps recording to the time the app is
+open; the background task still needs "Always". On Android, recording can
+continue behind its ongoing location notification with "While using the app"
+alone; launch-ramp and trailer check-in reminders still ask for "Allow all the
+time". If foreground access is denied, track recording cannot start; grant it in
+device settings before trying again. See [GPS tracks](/dontdiefishing/tracks).
 
 ### Are saved or custom sites public?
 
