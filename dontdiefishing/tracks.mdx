@@ -16,8 +16,8 @@ recording. Finalized sessions can be reviewed on the authenticated web app's
 ## Start a recording and location permissions
 
 Open **Trips** in the mobile app and select **Record** on a trip, or start an
-ad-hoc session. **Starting a recording needs a connection**, so start it before
-you lose signal. Once it is running, it keeps recording without one.
+ad-hoc session. You need to be signed in, but you do not need a signal to start,
+record, or stop.
 
 You must allow location while using the app. The app also asks for all-the-time
 access, which is optional:
@@ -32,30 +32,32 @@ recording starts. Android may then stop the recording when the phone locks. Open
 the app again and it retries, but the part it missed is not recorded.
 
 The recorder uses phone GPS, samples about once per second while the app is open
-and more slowly in the background, skips points that have moved less than
-roughly five metres, and stops saving points at 20,000. That can take as little
-as five and a half hours under way with the app open, and the app does not warn
-you. For a longer trip, stop the recording while you have a signal, wait until the
-app says the points are synced, then start a new one.
-Speed and course are included when supplied by the device. Stop the recording
-when the session is complete; the app uploads points in batches and finalizes
-the track.
+and more slowly in the background, and skips points that have moved less than
+roughly five metres. Speed and course are included when supplied by the device.
+
+One track holds up to 20,000 points. After about three hours under way with the
+app open, the app starts saving points further apart, so that one track has room
+for more than three days. If a track fills up, or the phone runs out of space, the
+app sends you a notification, if you allow them.
+
+Stop the recording when the session is complete; the app uploads points in
+batches and finalizes the track.
 
 ## Offline recording and retry
 
 Track points are kept on the phone while recording. If the app cannot upload or
 finish the track when you stop, it keeps the track on the phone. It tries again
 the next time you open the app with a signal, signed in to the same account.
-Recordings that were interrupted are handled the same way. Two things make an
-upload wait:
+Recordings that were interrupted are handled the same way. Uploads wait while
+**Low-Data Mode** in On-Water Copilot is on.
 
-- **Low-Data Mode** in On-Water Copilot is on.
-- Another recording is running. Stop it first.
+You can record more tracks before the earlier ones have uploaded. Each stays on
+the phone until its upload is complete.
 
 <Warning>
-  Upload a saved track before you sign out or tap **Record** again. Once you tap
-  **Record**, a track that has not uploaded can be deleted from the phone when you
-  sign out or after 7 days.
+  If you sign out, sign back in to the same account within 30 days of recording,
+  or the phone can delete tracks that have not uploaded. Removing the app from the
+  phone deletes them right away.
 </Warning>
 
 ## Replay on the web
