@@ -11,8 +11,10 @@ import {
   backendReceiptLabel,
   VALID_GLM_REASONING_EFFORTS,
   buildApiRequestBody,
+  buildPrompt,
   fallbackReasoningEffort,
   isFallbackEligibleStatus,
+  parseFileBlocks,
   runApiBackend,
   parseSSEPayload,
   retryAfterDelayMs,
@@ -284,7 +286,7 @@ console.log(JSON.stringify({ stub: true, destination: dest }));
     prBodyPath,
     sourceRepo,
     logDir: path.join(root, "logs"),
-    run({ prMode = false, backend = "claude", backendEnv = {} } = {}) {
+    run({ prMode = false, backend = "claude", backendEnv = {}, standalone = false } = {}) {
       const env = {
         ...process.env,
         DOCS_AGENT_SOURCE_TOKEN: "source-token",
@@ -320,6 +322,7 @@ console.log(JSON.stringify({ stub: true, destination: dest }));
           "--docs-repo", "example/docs",
           "--docs-repo-path", docsRepo,
           "--product", product,
+          ...(standalone ? ["--standalone"] : []),
           "--backend", backend,
         ],
         {
@@ -623,6 +626,55 @@ test("T7: paths outside the product's canonical sources are rejected fail-closed
       assert.deepEqual(ghCalls(sandbox.ghLogPath), ["--version"]);
     });
   }
+});
+
+test("T12: a standalone repo's pages stay in its product folder", async (t) => {
+  // Regression: the prompt said pages live at the repo root, so the backend
+  // wrote changelog.mdx beside dontdiefishing/ and the site never showed it.
+  const changedContent = "# Reference\n\nUpdated behavior.\n";
+  for (const [name, emitted] of [
+    ["the full path is used as given", "layer/reference.mdx"],
+    ["a dropped product folder is put back", "reference.mdx"],
+    ["a generated path is remapped", "content/docs/layer/reference.mdx"],
+  ]) {
+    await t.test(name, () => {
+      const sandbox = setupSandbox({ existingContent: "# Reference\n", backendOutput: fileBlock(changedContent, emitted) });
+      t.after(() => sandbox.cleanup());
+      const result = sandbox.run({ standalone: true });
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(result.stdout, /candidate docs pages: layer\/reference\.mdx/);
+      assert.deepEqual(committedFiles(sandbox.docsRepo).sort(), ["content/docs/layer/reference.mdx", "layer/reference.mdx"]);
+      assert.equal(readFileSync(path.join(sandbox.docsRepo, "layer", "reference.mdx"), "utf8"), changedContent);
+    });
+  }
+  await t.test("a new page outside the folder is rejected", () => {
+    const sandbox = setupSandbox({ existingContent: "# Reference\n", backendOutput: fileBlock("# New\n", "new-page.mdx") });
+    t.after(() => sandbox.cleanup());
+    const result = sandbox.run({ standalone: true });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /disallowed file path: new-page\.mdx/);
+    assert.deepEqual(ghCalls(sandbox.ghLogPath), ["--version"]);
+  });
+});
+
+test("the standalone prompt names paths the repo really uses", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "docs-agent-layout-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const prompt = () => buildPrompt({
+    prMeta: {}, filteredDiff: "", droppedPaths: [], oversizedPaths: [], candidatePages: [],
+    docsRepoPath: root, standalone: true, product: "dontdiefishing",
+  });
+  const paths = (file) => parseFileBlocks(fileBlock("# X\n", file), "dontdiefishing", true, root).map((b) => b.relPath);
+  // No product folder: pages really are at the root.
+  assert.match(prompt(), /e\.g\. getting-started\.mdx>/);
+  assert.deepEqual(paths("faq.mdx"), ["faq.mdx"]);
+  assert.deepEqual(paths("content/docs/faq.mdx"), ["faq.mdx"]);
+  mkdirSync(path.join(root, "dontdiefishing"));
+  writeFileSync(path.join(root, "dontdiefishing", "faq.mdx"), "# FAQ\n", "utf8");
+  assert.match(prompt(), /e\.g\. dontdiefishing\/getting-started\.mdx>/);
+  assert.match(prompt(), /paths like `dontdiefishing\/<page>\.mdx`/);
+  assert.doesNotMatch(prompt(), /<page>\.mdx` at the repo root/);
+  assert.deepEqual(paths("faq.mdx"), ["dontdiefishing/faq.mdx"]);
 });
 
 test("T9: a dirty docs checkout fails closed before any commit", async (t) => {
