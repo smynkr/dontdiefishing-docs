@@ -1,0 +1,100 @@
+---
+title: "Account & billing"
+description: "Manage DontDieFishing sign-in, vessel profiles, Pro access, billing, account details, and vessel records."
+---
+
+Use **Settings** in the authenticated web app to manage your account, vessel
+profiles, NFC kit tags, alert preferences, and subscription. The available
+sign-in providers and the terms shown at checkout are the source of truth for
+your session and purchase.
+
+## Sign in and profile
+
+Create an account with email and password or sign in with a provider offered on
+the page. Google sign-in is available; Apple is shown only when the provider is
+configured as available. Email confirmation may be required after registration.
+Protected app pages return unauthenticated visitors to Sign in and preserve the
+requested path for after authentication.
+
+Settings shows your email as read-only and lets you edit or clear your display
+name. A failed save displays an error; sign in again if the session has expired.
+
+## Vessel profiles and records
+
+A vessel profile identifies the craft used for scoring and trip planning. Choose
+**Power**, **Sail**, **Kayak**, or **Paddle**, set its **Cautious**,
+**Moderate**, or **Experienced** scoring profile, and optionally set its length
+and custom thresholds or weights. You can add, edit, set a default, or remove a
+profile; change the default before deleting the current default vessel. Deleting
+a vessel profile also permanently disables any NFC tags linked to it, including
+tags from a mailed Annual Pro kit.
+
+The web vessel collection also includes personal vessel records: one vessel
+photo (up to 10 MB), notes, maintenance entries (service, repair, inspection,
+upgrade, or other), and uploaded documents up to 20 MB in supported PDF, Office,
+and image formats. These are vessel records, not a shared fishing-tackle or
+recommended-gear catalog.
+
+## Free and Pro
+
+Free includes core account, launch-site, condition, and trip-planning screens.
+Pro adds the full seven-day Fishable Days response, week-ahead comparisons across
+resolved sites, and the next-GO-day summary. The source currently lists these
+billing options:
+
+| Interval | Displayed price |
+| --- | --- |
+| Monthly | $4.99/mo |
+| Yearly | $39.99/yr ($3.33/mo equivalent; about 33% savings) |
+
+Prices, taxes, promotions, and availability can change; the checkout page is the
+current offer. Mobile source currently has no in-app subscription purchase.
+
+## NFC kit tags
+
+An Annual Pro subscription includes one complimentary mailed NFC kit per annual
+billing cycle, claimed from Settings. Claiming asks which of your vessel
+profiles the kit is for; if you have none, the page asks you to create a vessel
+profile first. Both mailed tags — the winch tag and the helm Mayday tag — are
+registered to that vessel when you claim, and both appear in the **NFC Tags**
+section on the same page. Edit the helm tag there to add your hull color and
+gear locations to its Mayday card.
+
+<Warning>
+  A mailed tag works only while its registered entry exists. Deleting a tag in
+  **NFC Tags**, deleting its vessel profile, or rotating or revoking the helm
+  tag's Mayday link makes the mailed physical tag stop working for good, and a
+  deleted tag's link cannot be registered again. The delete prompts warn about
+  this before you confirm.
+</Warning>
+
+The shipping address you enter at claim time is stored privately for fulfillment
+and is hidden from client views.
+
+## Checkout, renewal, and cancellation
+
+From web Settings, choose the monthly or yearly option to start Stripe Checkout.
+An active Pro account cannot start another Pro checkout; use **Billing Portal**
+to manage billing. The portal may expose invoices and the cancellation or
+renewal controls available for your subscription. If the portal cannot be
+opened, Settings shows an error so you can retry. A current checkout display is
+not a promise of future price or availability.
+
+## Request account deletion
+
+Settings explains that deleting an account removes trips, tracks, and logbook
+entries and ends float-plan links. The **DELETE ACCOUNT** action opens the
+product Contact path; Settings does not delete the account inline. Use that
+contact path to request deletion.
+
+<Cards>
+  <Card title="Logbook" icon="book-open" href="/dontdiefishing/logbook">
+    Record catches, trip details, conditions, and photos.
+  </Card>
+  <Card title="GPS tracks" icon="route" href="/dontdiefishing/tracks">
+    Record a mobile GPS session and review it on the web.
+  </Card>
+  <Card title="FAQ & troubleshooting" icon="circle-help" href="/dontdiefishing/faq">
+    Fix sign-in, data, network, location-permission, and alert issues.
+  </Card>
+</Cards>
