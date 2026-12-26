@@ -29,7 +29,7 @@ chart or a route-planning service.
 
 ## Location and map layers
 
-Web browsing does not request browser geolocation. The web app's security policy
+The web launch-site map does not request browser geolocation. Its security policy
 disables browser geolocation; the map uses the selected region's configured
 center and zoom, not your device location. If you want a different area, choose
 another region or manually place a custom site (below). There is no browser
@@ -38,9 +38,10 @@ permission prompt or GPS-based "near me" fallback for this map.
 The web map can show National Weather Service radar, with a replay of about the
 last 90 minutes, and optional depth and marine protected-area overlays when the
 source and feature are available. Radar covers the mainland United States,
-Alaska, Hawaii, Puerto Rico, and Guam. It updates while the map stays open, and
-the map says **RADAR UNAVAILABLE** when any site on it has no recent radar.
-Radar cannot see far offshore, so no color there does not mean no rain.
+Alaska, Hawaii, Puerto Rico, and Guam, and it updates while the map stays open.
+The map says **RADAR UNAVAILABLE** when it cannot get a recent picture for every
+site on it. It cannot tell whether radar reaches a site, so a site far offshore
+or outside the United States can show no color even in rain.
 
 A layer is context only: radar or overlay failure does not establish that a site
 is safe, and the map is not a nautical chart, navigation tool, or substitute for
@@ -67,29 +68,30 @@ non-U.S. location, but it does not create a jurisdiction-specific rules check.
 ## Mobile Sites and its optional map
 
 The mobile **Sites** tab browses by region and can save curated sites. **Near
-Me** sorts sites by distance and asks for your location. Its Map
-button appears only in builds where the phase-one map feature is enabled. The
-map plots curated and saved sites and colors a marker only when a batch score is
-available. Tap a marker to see the site's card, then **View Conditions** to open
-the site or **Directions** to get there.
+Me** sorts sites by distance and asks for your location. The Map button is on
+iPhone, and on Android in builds that include the map. The map plots curated and
+saved sites and colors a marker only when a batch score is available. Tap a
+marker to see the site's card, then **View Conditions** to open the site or
+**Directions** to get there.
 
 **Background.** An iPhone uses Apple Maps. Android draws a simple outline of the
 United States, Canada, Mexico, Cuba, and the Bahamas that is stored in the app,
 so the land needs no signal. The outline is approximate and disappears when you
-zoom in close. The site list and scores always need data. The map is not an
+zoom in close. The map needs a connection to load sites and scores. It is not an
 offline site database, chart, or navigation instrument.
 
 **Your location.** The map asks for location only if you tap its location
-button, which centers the map on you. If you have already allowed location, the
-map uses your last known position to show where you are and list nearby sites
-first. The view does not follow you as you move.
+button, which centers the map on you. If you have already allowed location and
+the phone has a recent position, the map shows where you are and lists nearby
+sites first. The view does not follow you as you move.
 
 **Weather radar.** The rain-cloud button shows National Weather Service radar
 around the selected launch site, labeled with the time of the picture. Press play
-to replay the last 90 minutes. Gray areas are not covered, and radar cannot see
-far offshore, so no color there does not mean no rain. Radar needs a signal, and
-the map says **Radar unavailable** when it has no picture from about the last 30
-minutes. The radar request includes the launch site's position rounded to half a
+to replay the last 90 minutes. The picture reaches about 200 miles from the
+launch site, and everything beyond it is gray. Radar cannot see far offshore, so
+no color there does not mean no rain. Radar needs a signal, and the map says
+**Radar unavailable** when it has no picture from about the last 30 minutes. The
+radar request includes the launch site's position rounded to half a
 degree, never your phone's position. On an iPhone, the map switches to the simple
 outline while radar is on.
 
