@@ -34,11 +34,16 @@ center and zoom, not your device location. If you want a different area, choose
 another region or manually place a custom site (below). There is no browser
 permission prompt or GPS-based "near me" fallback for this map.
 
-The web map can expose weather-radar replay and optional depth and marine
-protected-area overlays when the source and feature are available. A layer is
-context only: radar or overlay failure does not establish that a site is safe,
-and the map is not a nautical chart, navigation tool, or substitute for an
-official chart or warning.
+The web map can show weather radar from the National Weather Service, plus
+optional depth and marine protected-area overlays when the source and feature
+are available. Radar refreshes while the map stays open, and you can zoom in
+closer with it on; it covers the mainland United States, Alaska, Hawaii, Puerto
+Rico, and Guam. When there is no recent radar for one of your launch sites, the
+map says **Radar unavailable** instead of drawing a layer. Radar does not see
+far offshore, so no color offshore does not mean no rain. A layer is context
+only: radar or overlay failure does not establish that a site is safe, and the
+map is not a nautical chart, navigation tool, or substitute for an official
+chart or warning.
 
 ## Saved and custom sites: what is private
 
@@ -63,18 +68,24 @@ non-U.S. location, but it does not create a jurisdiction-specific rules check.
 The mobile **Sites** tab browses by region and can save curated sites. Its Map
 button appears only in builds where the phase-one map feature is enabled. The
 map plots curated and saved sites, colors a marker only when a batch score is
-available, and opens a site's detail when selected. Its background is
-network-free, but the site list and scores still require data; it is not an
-offline site database, chart, or navigation instrument. The mobile site map
-also does not request phone location.
+available, and opens a site's detail when selected; on Android, tapping a
+launch site also shows its score and directions.
+
+Its background is network-free. On Android it draws a coarse local land outline
+for orientation that disappears when you zoom in close, and it can show your
+position with a control that centers on it, a circle around your anchor while
+an Anchor Watch is set, a marine reserves overlay you can hide, and the
+on-water tools. The outline is for finding your way, not a nautical chart; the
+site list and scores still require data, and the map is not an offline site
+database, chart, or navigation instrument.
 
 ## Reports, species, and regulations
 
 A signed-in user can submit a site-detail **Community Report** with a 1–5
-condition rating and optional notes about wind, waves, or visibility. The
-recent list is for that site and covers the last 24 hours. Reports are
-attributed observations, not verified sensor readings, an official forecast,
-or an emergency channel.
+condition rating and optional notes about wind, waves, or visibility. The recent
+list is for that site and covers the last 24 hours. Reports are attributed
+observations, not verified sensor readings, an official forecast, or an
+emergency channel.
 
 The separate public **Regulations** catalog provides selected saltwater
 references, species search, status filters, and cited source links. Some species

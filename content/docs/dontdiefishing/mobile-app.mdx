@@ -52,12 +52,19 @@ When the phase-one Map feature is enabled, the map:
 - uses available batch scores for marker color and a neutral marker when a
   score is unavailable;
 - opens site detail when a marker is selected; and
-- uses a plain, network-free background without nautical tile sources.
+- uses a network-free background without nautical tile sources.
+
+On Android, the background adds a coarse local land outline that disappears
+when you zoom in close; it is for orientation, not a nautical chart. The same
+builds can show your position with a control that centers on it, draw a circle
+around your anchor while an Anchor Watch is set, show a marine reserves overlay
+you can hide, and open the on-water tools. An Anchor Watch alarm on Android
+repeats until you open or dismiss it instead of sounding once.
 
 The map still fetches the catalog, saved-site state, coordinates, and scores.
-It does not use phone GPS to center the view, and it is not an offline catalog,
-marine chart, or navigation instrument. A load or renderer failure provides an
-error/retry or return state.
+It centers on phone GPS only when you ask it to find you on Android, and it is
+not an offline catalog, marine chart, or navigation instrument. A load or
+renderer failure provides an error/retry or return state.
 
 ## Trips, tracks, and Settings
 
@@ -68,8 +75,11 @@ is declined. See [GPS tracks](/dontdiefishing/tracks) for recording, recovery,
 and web replay.
 
 Settings can manage account display details and vessel profiles (Power, Sail,
-Kayak, or Paddle), choose a default vessel, and select Cautious, Moderate, or
-Experienced scoring. Alert sensitivity and device push permission are separate:
+Kayak, or Paddle), choose a default vessel, select Cautious, Moderate, or
+Experienced scoring, and set all of a vessel's limits: wind, gusts, wave
+height, visibility, current, and water temperature. Limits set on the website
+already counted in scores; the phone app previously allowed changing only the
+minimum wave period. Alert sensitivity and device push permission are separate:
 changing an account preference does not enable push on a device. The mobile
 source does not provide an in-app Pro purchase flow; subscription upgrades and
 billing management are on the web.
