@@ -1,15 +1,15 @@
 ---
 title: Account & billing
-description: Manage DontDieFishing sign-in, vessel profiles, Pro access,
-  billing, account details, and vessel records.
+description: Manage DontDieFishing sign-in, vessel profiles, NFC tags and Guest
+  Mayday Cards, Pro access, billing, account details, and vessel records.
 ---
 
 import { BookOpen, CircleQuestionMark, Route } from 'lucide-react';
 
 Use **Settings** in the authenticated web app to manage your account, vessel
-profiles, alert preferences, and subscription. The available sign-in providers
-and the terms shown at checkout are the source of truth for your session and
-purchase.
+profiles, NFC tags, alert preferences, and subscription. The available sign-in
+providers and the terms shown at checkout are the source of truth for your
+session and purchase.
 
 ## Sign in and profile
 
@@ -35,6 +35,33 @@ photo (up to 10 MB), notes, maintenance entries (service, repair, inspection,
 upgrade, or other), and uploaded documents up to 20 MB in supported PDF, Office,
 and image formats. These are vessel records, not a shared fishing-tackle or
 recommended-gear catalog.
+
+## NFC tags and Guest Mayday Cards
+
+Settings also includes an **NFC tags** section, below your vessel profiles; you
+need at least one vessel profile before a tag can be registered. A tag record
+pairs a vessel with a placement — **Winch Post — Trailer Launch / Haul-Out (F22)**
+or **Helm — Crew USCG Mayday Card (F23)** — and can store an optional home
+harbor chosen from your saved sites, a hull/top color description, a propulsion
+label, typical persons onboard (a whole number from 1 to 50), and a short
+safety-gear stowage note. You can edit a tag's details or delete the tag at any
+time; deleting a vessel also deletes its tags. The web app manages tag records
+and their links; it does not itself write to a physical NFC tag.
+
+Every tag has a public `/t/` link you can copy. It shows the vessel description
+and home site only — never trip data or owner details — and a private custom
+site chosen as the home harbor stays hidden on that public page.
+
+Each tag can also carry a **Guest USCG Channel 16 Mayday Card**: a revocable
+`/board/` link for crew boarding the vessel, showing the vessel description,
+safety-gear stowage, and live GPS position. Enable it to mint the link, then
+copy it — the raw token is never shown on screen — and encode it onto your helm
+tag yourself. **Rotate** immediately invalidates the previous link and any tag
+encoded with it; **Revoke**, or deleting the tag, stops the link at once. Treat
+the link as a capability, like a float-plan link: share it only with crew who
+are boarding, and revoke it when they step off. The card is a reference for a
+mayday call on VHF Channel 16; DontDieFishing does not monitor it or contact
+anyone on your behalf.
 
 ## Free and Pro
 
