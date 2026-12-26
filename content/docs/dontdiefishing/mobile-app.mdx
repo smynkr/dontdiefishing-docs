@@ -7,7 +7,7 @@ description: Review the DontDieFishing mobile code's dashboard, launch-site
 import { CalendarClock, Rocket, Route } from 'lucide-react';
 
 <Callout type="warn">
-  **Release boundary (source status recorded 2026-10-08):** no public App Store
+  **Release boundary (source status recorded 2026-12-25):** no public App Store
   or Google Play build has reached users. The screens below describe features
   present in the current repository source; that is not proof of a store release
   or physical-device verification. Recheck official distribution before relying
@@ -42,7 +42,8 @@ or infer that it is available in a public store build.
 
 ## Sites and the feature-gated map
 
-Sites browses curated launch sites with region pills. Open a site or use its
+Sites browses curated launch sites with region pills. **Near Me** sorts them by
+distance and needs your location. Open a site or use its
 bookmark control to save or unsave it. Saving changes only after the request
 succeeds; on failure, the app shows an error and retains the prior state.
 
@@ -51,25 +52,34 @@ When the phase-one Map feature is enabled, the map:
 - plots the union of curated and saved sites;
 - uses available batch scores for marker color and a neutral marker when a
   score is unavailable;
-- opens site detail when a marker is selected; and
-- uses a plain, network-free background without nautical tile sources.
+- shows a site's card when you tap its marker, with its score, **View
+  Conditions** to open the site, and **Directions**;
+- has buttons for weather radar, marine protected area boundaries, On-Water
+  Copilot, and your location; and
+- shows your anchor's swing circle while Anchor Watch is on, and your bite pin.
 
-The map still fetches the catalog, saved-site state, coordinates, and scores.
-It does not use phone GPS to center the view, and it is not an offline catalog,
-marine chart, or navigation instrument. A load or renderer failure provides an
-error/retry or return state.
+An iPhone uses Apple Maps, with **Hybrid**, **Standard**, and **Satellite**
+styles. Android draws a simple land outline stored in the app, which is
+approximate and disappears when you zoom in close. For radar and location
+details, see [Finding spots](/dontdiefishing/finding-spots#mobile-sites-and-its-optional-map).
+
+The map still needs a connection to load sites and scores. It is not an offline
+catalog, marine chart, or navigation instrument. If the map cannot load, the app
+offers a retry or a way back to the list.
 
 ## Trips, tracks, and Settings
 
-The Trips tab supports trip plans and foreground GPS track recording. Track
-recording requires foreground location permission; background access is
-optional, so a session can continue in the foreground if background permission
-is declined. See [GPS tracks](/dontdiefishing/tracks) for recording, recovery,
-and web replay.
+The Trips tab supports trip plans and GPS track recording. Recording needs
+location while you use the app. All-the-time access is optional, but without it
+an iPhone records only while the app is open. See
+[GPS tracks](/dontdiefishing/tracks) for recording, recovery, and web replay.
 
 Settings can manage account display details and vessel profiles (Power, Sail,
 Kayak, or Paddle), choose a default vessel, and select Cautious, Moderate, or
-Experienced scoring. Alert sensitivity and device push permission are separate:
+Experienced scoring. You can also set a vessel's own limits for wind, gusts,
+wave height, tidal current, visibility, and water temperature. Leave one blank
+to use the default for that type of vessel. A minimum wave period is off until
+you set one. Alert sensitivity and device push permission are separate:
 changing an account preference does not enable push on a device. The mobile
 source does not provide an in-app Pro purchase flow; subscription upgrades and
 billing management are on the web.

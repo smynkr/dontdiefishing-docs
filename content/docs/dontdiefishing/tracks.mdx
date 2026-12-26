@@ -19,25 +19,39 @@ recording. Finalized sessions can be reviewed on the authenticated web app's
 ## Start a recording and location permissions
 
 Open **Trips** in the mobile app and select **Record** on a trip, or start an
-ad-hoc session. Foreground location permission is required. Background
-permission is requested separately and is optional: if it is declined,
-foreground recording can still work, but the background task cannot continue
-recording while the app is backgrounded.
+ad-hoc session. **Starting a recording needs a connection**, so start it before
+you lose signal. Once it is running, it keeps recording without one.
 
-The recorder uses phone GPS, samples about once per second in the foreground and
-more slowly in the background when permission is granted, skips points that
-have moved less than roughly five metres, and caps a session at 20,000 points.
+You must allow location while using the app. The app also asks for all-the-time
+access, which is optional:
+
+| Phone       | Without all-the-time access                                                                                               |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **iPhone**  | Records only while the app is open. Choose **Always** to keep recording while the phone is locked or you use another app. |
+| **Android** | Keeps recording while the phone is locked, behind an ongoing notification.                                                |
+
+On Android, a permission prompt or the lock screen can cover the app just as
+recording starts. Android may then stop the recording when the phone locks. Open
+the app again and it retries.
+
+The recorder uses phone GPS, samples about once per second while the app is open
+and more slowly in the background, skips points that have moved less than
+roughly five metres, and caps a session at 20,000 points.
 Speed and course are included when supplied by the device. Stop the recording
 when the session is complete; the app uploads points in batches and finalizes
 the track.
 
 ## Offline recording and retry
 
-Track points and session metadata are kept on the device while recording. If an
-upload or finalization fails, points remain locally and the app reports that it
-will retry. Pending uploads are flushed when Trips starts again. An interrupted
-or dead prior session can be recovered without overwriting its unuploaded
-points; stop a live session before starting another.
+Track points are kept on the phone while recording. If the upload fails when you
+stop, the track stays on the phone and uploads the next time you open the app
+with a signal, while signed in. Two things make it wait:
+
+- **Low-Data Mode** in On-Water Copilot is on.
+- Another recording is running. Stop it first.
+
+An interrupted earlier session is recovered the same way, without overwriting
+its points.
 
 ## Replay on the web
 
