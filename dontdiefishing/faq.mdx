@@ -34,17 +34,48 @@ release.
 ### Do I need to share my location to browse sites?
 
 No. Browse Launch Sites by region. The web map uses the selected region's map
-view and its security policy disables browser geolocation. The optional mobile
-site map also uses site/catalog data rather than phone GPS. Neither browsing
-flow asks for your location, so denying browser or device location access does
-not require a location-permission fallback to continue browsing.
+view and its security policy disables browser geolocation. While you browse
+sites, the mobile app asks for your location only if you tap **Near Me** in the
+site list or the location button on the map. You can deny it and still browse
+every site.
+
+If you have already allowed location for the app, the map and On-Water Copilot
+read your position when you open them, without asking again.
 
 ### What happens if I deny location permission?
 
-Mobile GPS track recording requires foreground location permission. Background
-access is optional: if you deny it, foreground recording can continue, but the
-background task cannot. If foreground access is denied, track recording cannot
-start; grant it in device settings before trying again. See [GPS tracks](/dontdiefishing/tracks).
+You can still browse sites. These features of the mobile app need location:
+
+- **GPS tracks:** recording cannot start until you allow location while using
+  the app. All-the-time access is optional, but without it an iPhone records
+  only while the app is open. See [GPS tracks](/dontdiefishing/tracks).
+- **Anchor Watch:** it does not turn on. See [What does Anchor Watch
+  need?](#what-does-anchor-watch-need)
+- **Ramp Reminders:** they need **Always** on an iPhone or **Allow all the time**
+  on Android.
+- **Other On-Water Copilot tools** that use your position, such as bite pins and
+  satellite check-ins.
+
+During a trip with check-in on, your last known position may be saved and sent
+to your shore contact if you are overdue.
+
+### What does Anchor Watch need?
+
+Anchor Watch is part of On-Water Copilot in the mobile app. It has not been
+verified on real phones, so do not rely on it as your only anchor alarm. It
+needs:
+
+- **Location access.** If it is denied, Anchor Watch does not turn on, and the
+  app offers to open Settings.
+- **An accurate position.** Anchor Watch does not start without one. Move to open
+  sky and try again.
+- **"Always" location on an iPhone.** Without it, Anchor Watch turns on but
+  cannot check your position while the phone is locked or you use another app.
+  About two minutes after the checks stop, the phone should sound an **ANCHOR
+  WATCH STOPPED** alarm. Nothing is watching your anchor until you open the app
+  again.
+- **Notifications, and alarms if your iPhone asks.** Keep the volume up. Silent
+  mode or Do Not Disturb can still block the alarm on some phones.
 
 ### Are saved or custom sites public?
 
