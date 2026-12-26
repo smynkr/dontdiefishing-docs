@@ -1409,6 +1409,10 @@ function applyChangesAndOpenPR(opts, { fileBlocks, prMeta, backendName, droppedP
   // flat sources and content/docs in sync (the LAY-721 drift class).
   const regenerated = regenerateGeneratedOutput(opts.docsRepoPath);
 
+  // Editing a page makes docs/wiki/_sources.json stale, which fails the docs
+  // repo's "Validate canonical memory" check on the draft. Refresh it here.
+  const manifestRegenerated = regenerateMemoryManifest(opts.docsRepoPath);
+
   // Stage exactly this run's contract surface: the canonical edits plus, when
   // regeneration ran, the trees it owns. Deliberately NOT `git add -A` — a
   // long-lived local checkout may carry unrelated untracked files, and those
@@ -1416,6 +1420,11 @@ function applyChangesAndOpenPR(opts, { fileBlocks, prMeta, backendName, droppedP
   const pathspecs = [...changed.map((c) => c.relPath)];
   if (regenerated) {
     for (const generated of ["content/docs", path.join("_migration", "reports")]) {
+      if (existsSync(path.join(opts.docsRepoPath, generated))) pathspecs.push(generated);
+    }
+  }
+  if (manifestRegenerated) {
+    for (const generated of [path.join("docs", "wiki", "_sources.json"), path.join("docs", "AGENT_SOT.md")]) {
       if (existsSync(path.join(opts.docsRepoPath, generated))) pathspecs.push(generated);
     }
   }
@@ -1609,6 +1618,34 @@ function regenerateGeneratedOutput(docsRepoPath) {
     fail(
       `content/docs regeneration failed (exit ${res.status}). The canonical edits were written ` +
       `but are not committed — fix the failure before retrying.\n--- stderr ---\n${(res.stderr || "").slice(-4000)}`
+    );
+  }
+  return true;
+}
+
+/**
+ * Regenerate the docs repo's memory manifest (docs/wiki/_sources.json +
+ * docs/AGENT_SOT.md) after canonical edits, so a docs-agent PR passes the
+ * repo's "Validate canonical memory" gate (MENU-58). Returns true when the
+ * manifest exists and was regenerated; false when the checkout predates the
+ * tooling (the draft PR's own CI will then flag staleness).
+ */
+function regenerateMemoryManifest(docsRepoPath) {
+  const manifest = path.join(docsRepoPath, "docs", "wiki", "_sources.json");
+  const sot = path.join(docsRepoPath, "docs", "AGENT_SOT.md");
+  if (!existsSync(manifest) && !existsSync(sot)) {
+    log("no docs/wiki/_sources.json or docs/AGENT_SOT.md in this checkout; skipping memory-manifest regeneration.");
+    return false;
+  }
+  const res = runAllowFail("npm", ["run", "memory:generate"], { cwd: docsRepoPath });
+  if (res.status !== 0) {
+    // Fail closed: a PR whose canonical edits leave the memory manifests
+    // stale fails the docs repo's memory gate on arrival, so opening it just
+    // produces a known-broken draft. Abort with a retryable failure instead.
+    fail(
+      `memory:generate failed (exit ${res.status}) after canonical MDX edits - ` +
+        `refusing to open a draft whose memory manifests are stale. ` +
+        `Fix the generator and re-run.`,
     );
   }
   return true;
