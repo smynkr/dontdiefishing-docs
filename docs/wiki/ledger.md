@@ -1,14 +1,30 @@
 ---
 title: Durable ledger
 category: current-state
-updated: 2026-10-10
+updated: 2026-12-25
 summary: Dated durable facts and their source anchors
 nav_order: 130
-sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "public/logo.svg", "dontdiefishing/index.mdx", "dontdiefishing/getting-started.mdx", "dontdiefishing/finding-spots.mdx", "dontdiefishing/safety-conditions.mdx", "dontdiefishing/mobile-app.mdx", "dontdiefishing/fishable-days.mdx", "dontdiefishing/how-scoring-works.mdx", "dontdiefishing/account-billing.mdx", "dontdiefishing/regulations.mdx", "dontdiefishing/alerts.mdx", "dontdiefishing/trips-and-safety.mdx", "dontdiefishing/logbook.mdx", "dontdiefishing/tracks.mdx", "dontdiefishing/faq.mdx"]
+sources: [".codex/harness-memory.json", "README.md", "package.json", "next.config.mjs", "docs.json", "_migration/tools/lib/shared.mjs", "components/brand/products.ts", "public/logo.svg", "dontdiefishing/index.mdx", "dontdiefishing/getting-started.mdx", "dontdiefishing/finding-spots.mdx", "dontdiefishing/safety-conditions.mdx", "dontdiefishing/mobile-app.mdx", "dontdiefishing/fishable-days.mdx", "dontdiefishing/how-scoring-works.mdx", "dontdiefishing/account-billing.mdx", "dontdiefishing/regulations.mdx", "dontdiefishing/alerts.mdx", "dontdiefishing/trips-and-safety.mdx", "dontdiefishing/logbook.mdx", "dontdiefishing/tracks.mdx", "dontdiefishing/faq.mdx", "pipeline/recap.mjs", "pipeline/recap-omit.json"]
 ---
 
 # Durable ledger
 
+
+## 2026-12-25 — Weekly changelog entries rewritten for customers
+
+- Every weekly entry was regenerated without pull-request links, PR numbers or
+  ticket IDs, and without work that changed no product code. Links pointed to the
+  private app repository and returned 404 to readers.
+- Weeks from 2026-08-16 use the reviewed changelog in the app repository; other weeks use cleaned merged-PR titles. November 22–28, lost to a failed run, was added.
+- `pipeline/recap.mjs` now fills any of the last four completed weeks that has no
+  entry. Rules and commands: `pipeline/README.md`.
+
+Re-establish with:
+
+```bash
+npm run test:weekly-recap
+node pipeline/recap.mjs --repo smynkr/dontdiefishing --dry-run
+```
 
 ## 2026-10-10 — Fresh timestamps can coexist with 0 / GO source fallbacks
 
