@@ -35,9 +35,11 @@ release.
 
 No. Browse Launch Sites by region. The web map uses the selected region's map
 view and its security policy disables browser geolocation. The optional mobile
-site map also uses site/catalog data rather than phone GPS. Neither browsing
-flow asks for your location, so denying browser or device location access does
-not require a location-permission fallback to continue browsing.
+site map also browses from site and catalog data; it requests your device
+location only when you tap its Locate button, which centers the map on you and
+shows a position dot. Browsing sites never requires your location, so denying
+browser or device location access does not require a location-permission
+fallback to continue browsing.
 
 ### What happens if I deny location permission?
 

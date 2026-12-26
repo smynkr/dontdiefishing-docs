@@ -63,11 +63,23 @@ non-U.S. location, but it does not create a jurisdiction-specific rules check.
 
 The mobile **Sites** tab browses by region and can save curated sites. Its Map
 button appears only in builds where the phase-one map feature is enabled. The
-map plots curated and saved sites, colors a marker only when a batch score is
-available, and opens a site's detail when selected. Its background is
-network-free, but the site list and scores still require data; it is not an
-offline site database, chart, or navigation instrument. The mobile site map
-also does not request phone location.
+map plots curated and saved sites and colors a marker only when a batch score
+is available. Tapping a marker selects that site and shows its card, with the
+score and a directions control; the site's detail page opens from the card, not
+from the tap itself. Its background is network-free on Android and uses Apple
+Maps styles on iOS, but the site list and scores still require data; it is not
+an offline site database, chart, or navigation instrument.
+
+On Android the coastline is a bundled, approximate outline of the US, Canada,
+Mexico, Cuba, and the Bahamas rather than map tiles, so the land draws without
+a signal or a map provider. The outline is too coarse for harbors, so it is
+hidden when you zoom in close, and a note on the map says it is approximate and
+not for navigation. Android has a single map style; the map-style picker is iOS
+only.
+
+The map's Locate button requests your device location, centers the map on it,
+and shows your position dot. Everything else on the map works without granting
+location; the map does not otherwise request or follow your position.
 
 ## Reports, species, and regulations
 

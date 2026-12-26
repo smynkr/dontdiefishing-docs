@@ -48,13 +48,24 @@ When the phase-one Map feature is enabled, the map:
 - plots the union of curated and saved sites;
 - uses available batch scores for marker color and a neutral marker when a
   score is unavailable;
-- opens site detail when a marker is selected; and
-- uses a plain, network-free background without nautical tile sources.
+- selects a site and shows its card, with the score and a directions control,
+  when a marker is tapped; the site's detail page opens from that card; and
+- keeps nautical chart tiles out of the background: Apple Maps styles on iOS,
+  and on Android a bundled, approximate land outline drawn with no map tiles.
 
 The map still fetches the catalog, saved-site state, coordinates, and scores.
-It does not use phone GPS to center the view, and it is not an offline catalog,
-marine chart, or navigation instrument. A load or renderer failure provides an
-error/retry or return state.
+Its Locate button requests your device location to center the view and show a
+position dot; the map does not otherwise request or follow your location. It is
+not an offline catalog, marine chart, or navigation instrument. A load or
+renderer failure provides an error/retry or return state.
+
+On Android the coastline is a bundled outline of the US, Canada, Mexico, Cuba,
+and the Bahamas, so the map draws land without a signal or a map provider. The
+outline leaves out harbors, so it is hidden when you zoom in past zoom 13, and
+a note on the map repeats that it is approximate and not for navigation.
+Android also has a single map style, with no satellite or imagery option. When
+On-Water Copilot has an anchor set, the map also draws the anchor's swing
+circle (red while the anchor is dragging) and the bite pin.
 
 ## Trips, tracks, and Settings
 
