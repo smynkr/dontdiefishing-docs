@@ -22,7 +22,10 @@ Open **Trips** in the mobile app and select **Record** on a trip, or start an
 ad-hoc session. Foreground location permission is required. Background
 permission is requested separately and is optional: if it is declined,
 foreground recording can still work, but the background task cannot continue
-recording while the app is backgrounded.
+recording while the app is backgrounded. If Android refuses to start the
+background task, for example when a permission prompt covered the app or the
+phone locked just as recording began, the app retries it the next time the app
+is in the foreground, so a recording can keep going after the phone locks.
 
 The recorder uses phone GPS, samples about once per second in the foreground and
 more slowly in the background when permission is granted, skips points that
@@ -35,9 +38,11 @@ the track.
 
 Track points and session metadata are kept on the device while recording. If an
 upload or finalization fails, points remain locally and the app reports that it
-will retry. Pending uploads are flushed when Trips starts again. An interrupted
-or dead prior session can be recovered without overwriting its unuploaded
-points; stop a live session before starting another.
+will retry. Pending uploads are flushed each time you open the app, not only
+from the Trips tab, so a track stopped without a signal uploads the next time
+you open the app with a signal. An interrupted or dead prior session can be
+recovered without overwriting its unuploaded points; stop a live session before
+starting another.
 
 ## Replay on the web
 
