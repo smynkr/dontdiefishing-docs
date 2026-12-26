@@ -1,13 +1,13 @@
 ---
 title: Account & billing
-description: Manage DontDieFishing sign-in, vessel profiles, Pro access,
-  billing, account details, and vessel records.
+description: Manage DontDieFishing sign-in, vessel profiles, NFC tags, Pro
+  access, billing, account details, and vessel records.
 ---
 
 import { BookOpen, CircleQuestionMark, Route } from 'lucide-react';
 
 Use **Settings** in the authenticated web app to manage your account, vessel
-profiles, alert preferences, and subscription. The available sign-in providers
+profiles, NFC tags, alert preferences, and subscription. The available sign-in providers
 and the terms shown at checkout are the source of truth for your session and
 purchase.
 
@@ -35,6 +35,72 @@ photo (up to 10 MB), notes, maintenance entries (service, repair, inspection,
 upgrade, or other), and uploaded documents up to 20 MB in supported PDF, Office,
 and image formats. These are vessel records, not a shared fishing-tackle or
 recommended-gear catalog.
+
+## NFC tags and Guest Mayday Cards
+
+In Settings, **NFC Tags and Guest Mayday Cards** lets you register a tag for your
+trailer winch post or your helm. Create a vessel profile first. A tag can also
+store a home harbor, hull and top color, propulsion, the usual number of people
+onboard (1 to 50), and where your safety gear is stowed.
+
+Settings creates the links; it does not write them onto a physical tag. Each kind
+of tag needs a different link:
+
+- **Winch tag:** write the link from **COPY /T/ URL**.
+- **Helm tag:** turn on the Mayday card, then write the link from **COPY MAYDAY
+  LINK**. A helm tag that holds the public link does not open the Mayday card.
+
+Tap each tag to test it before you rely on it.
+
+**The public tag link** opens a general safety page for anyone who taps the tag.
+If your home harbor is one of our listed launch sites, the page names it and
+links to its conditions. It shows no owner, vessel, or trip details.
+
+**The Guest Mayday Card** is a separate private link for people boarding your
+boat. For a tag you register yourself, it is off until you choose **ENABLE MAYDAY
+CARD**. The helm tag in an Annual Pro kit has it on from the moment you claim.
+
+The card shows a script to read on VHF Channel 16, filled in with your vessel's
+name, type, length, and description. It adds the position of the phone that opens
+it, if that phone shares its location. Your safety gear note appears with the
+script.
+
+<Callout type="warn">
+  The number of people onboard starts at the usual number you saved, or blank if
+  you saved none. Before reading the script, whoever uses the card must correct
+  **Persons Onboard** to the actual count and choose the **Nature of Emergency**.
+</Callout>
+
+- The card does not send a distress call or alert anyone. Someone must read it
+  over the radio.
+- The link, including a tap on the helm tag, needs a connection to open. Offshore
+  without signal it will not load. Before you leave, have crew open the card, set
+  the number of people onboard, and choose **Download Offline Card**.
+- A downloaded card has no position and does not update. Read your position from
+  the chartplotter or a phone GPS app, and state the current number of people and
+  the emergency.
+- Anyone with the link can open the card without signing in. They see your vessel
+  details, your safety gear note, and your home harbor if it is a listed launch
+  site. Share it only with people boarding.
+- **ROTATE** replaces the link and **REVOKE** turns it off. The old link, and any
+  tag encoded with it, stops working.
+- Deleting the tag, or the vessel it belongs to, permanently ends both of its
+  links. This includes tags from a mailed kit. A card someone already downloaded
+  or printed is not removed.
+
+### Tag kit with Annual Pro
+
+Annual Pro members with a US shipping address can claim one free kit, a winch tag
+and a helm tag, for each billing year. Choose the vessel it is for, and both tags
+are added to your NFC tags when you claim.
+
+- Edit the helm tag to add your vessel's color, propulsion, usual number of
+  people, and safety gear locations. These start blank.
+- Do not rotate or revoke the helm tag's Mayday link unless you can rewrite the
+  tag, because the mailed tag will stop working.
+- Settings shows that your claim was received. Kit fulfillment is still rolling
+  out, so a claim does not mean the kit has shipped, and the status may not change
+  when it does.
 
 ## Free and Pro
 
