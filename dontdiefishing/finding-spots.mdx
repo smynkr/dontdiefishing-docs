@@ -1,116 +1,105 @@
 ---
 title: "Finding spots"
-description: "Browse curated launch sites by region, save sites, add a private launch point, and review conditions, forecasts, tides, reports, and rules."
+description: "Search launch sites, read what a site page tells you, use the map layers, save sites, and add a private one of your own."
 ---
 
-The signed-in web app calls its catalog **Launch Sites**. It contains curated
-launch sites, not a crowdsourced index of every fishing spot. Choose a region,
-compare its sites on the map and in the site rail, and open a detail to review
-available information.
+**Launch sites** lists ramps, marinas, beaches and docks we picked. It is not a
+list of every fishing spot. On a phone the tab is called **Sites**.
 
-## Browse the web catalog
+## Find a launch site
 
-The region sidebar groups the catalog; choosing a region frames the map on that
-region, and selecting a site opens its detail inline. A site detail can show:
+- **Search by name or region** looks in all regions.
+- **Region** lists the sites of one region. Your own sites are under **Your own
+  sites**.
 
-- the site name, type, region, and vessel-specific current-condition verdict;
-- signal values, freshness, and available-data confidence;
-- an NWS weather forecast, where available;
-- tide/daylight context for configured station and site data;
-- cited fishing-regulation references for a supported jurisdiction;
-- **PLAN TRIP**, **NAVIGATE** (opens the destination in an external map service),
-  and **SAVE** / **SAVED** controls; and
-- recent community reports, when available.
+The site with the lowest risk for your boat comes first. A site without a verdict
+has no check from the last 30 minutes. That says nothing good or bad about the
+water.
 
-Status-colored markers and site-rail counts reflect available conditions data;
-a missing score is not a favorable status. The site detail is not a navigation
-chart or a route-planning service.
+The verdict is for the boat chosen at the top of the app. Change it there if you
+have more than one.
 
-## Location and map layers
+## What a site page shows
 
-The web launch-site map does not request browser geolocation. Its security policy
-disables browser geolocation; the map uses the selected region's configured
-center and zoom, not your device location. If you want a different area, choose
-another region or manually place a custom site (below). There is no browser
-permission prompt or GPS-based "near me" fallback for this map.
+- The verdict for your boat, the reason, and how old the check is. A check older
+  than 30 minutes gives **No current verdict**. Press **Check again**.
+- Marine warnings.
+- Each reading next to your boat's limit. A reading we do not have is shown as
+  missing.
+- **What makes up the risk**: what counted, and how much.
+- The next high or low tide, sunrise and sunset, and feeding times. The height is
+  for that next high or low, not for the water now.
+- **Next 7 days**: daytime wind and weather, and waves where they are forecast. It
+  has no marine warnings in it, so it is not a verdict.
+- Fishing rules for the state, where we cover it.
+- **Reports from the water** from the last 24 hours.
 
-The web map can show National Weather Service radar, with a replay of about the
-last 90 minutes, and optional depth and marine protected-area overlays when the
-source and feature are available. Radar covers the mainland United States,
-Alaska, Hawaii, Puerto Rico, and Guam, and it updates while the map stays open.
-The map says **RADAR UNAVAILABLE** when it cannot get a recent picture for every
-site on it. It cannot tell whether radar reaches a site, so a site far offshore
-or outside the United States can show no color even in rain.
+**Plan a trip** starts a plan for this site. **Save** adds it to your saved sites.
+**Directions** opens Google Maps.
 
-A layer is context only: radar or overlay failure does not establish that a site
-is safe, and the map is not a nautical chart, navigation tool, or substitute for
-an official chart or warning.
+## The map and its layers
 
-## Saved and custom sites: what is private
+The map shows the region of the open site. It never asks for your location. Tap a
+marker for its verdict and a link to a Garmin chart.
 
-Saving a curated site adds it to your account's saved list; it does not publish
-your location or change the public catalog. The web map also supports **Pin**
-mode: click an empty map point, give it a name, select a type (boat ramp, marina,
-beach, or dock), and optionally choose a covered U.S. state. A custom site is an
-owner-scoped, non-curated launch-site record and is automatically saved to the
-creating account. That record is not a public catalog submission, and other
-users cannot browse it. A float-plan link for a trip at that site is a separate
-capability: it shares the launch-site details and plan details with anyone
-holding the link. Do not post the link publicly; revoke it when no longer
-needed. See [Trip plans and safety](/dontdiefishing/trips-and-safety). The
-current creation limit is 50 saved sites per account, including custom sites.
+- **Rain radar** is from the National Weather Service, with a replay of about the
+  last 90 minutes. It covers the mainland United States, Alaska, Hawaii, Puerto
+  Rico and Guam. The map says "Rain radar is not available right now." when it
+  cannot get a recent picture for every site on it.
+- **Depth** shows rough depth bands. They are not for navigation.
+- **Protected areas** shows marine protected areas. Zoom in to load them. Rules
+  differ by area, so check the official ones.
 
-A custom site's chosen state controls whether supported regulation references
-can appear. Leaving the state unset is appropriate for an offshore or
-non-U.S. location, but it does not create a jurisdiction-specific rules check.
+Radar does not see far offshore or everywhere outside the United States. No color
+there does not mean no rain. The map is not a nautical chart.
 
-## Mobile Sites and its optional map
+## Add your own launch site
 
-The mobile **Sites** tab browses by region and can save curated sites. **Near
-Me** sorts sites by distance and asks for your location. The Map button is on
-iPhone, and on Android in builds that include the map. The map plots curated and
-saved sites and colors a marker only when a batch score is available. Tap a
-marker to see the site's card, then **View Conditions** to open the site or
-**Directions** to get there.
+1. Press **Add a site** on the map. In the list the button is **Add a launch
+   site**.
+2. Choose the place on the map.
+3. Give it a name and a type: boat ramp, marina, beach or dock.
+4. Choose the state to see its fishing rules, if we cover it. Leave **Outside the
+   US or not listed** for a place offshore or abroad.
+5. Press **Add launch site**.
 
-**Background.** An iPhone uses Apple Maps. Android draws a simple outline of the
-United States, Canada, Mexico, Cuba, and the Bahamas that is stored in the app,
-so the land needs no signal. The outline is approximate and disappears when you
-zoom in close. The map needs a connection to load sites and scores. It is not an
-offline site database, chart, or navigation instrument.
+Your site is saved to your account, and other people cannot find it here. One
+exception: if you [share a float plan](/dontdiefishing/trips-and-safety#share-a-float-plan)
+for a trip from there, anyone with the link sees the site. You cannot add a site
+once you have 50 saved sites. Remove one first.
 
-**Your location.** The map asks for location only if you tap its location
-button, which centers the map on you. If you have already allowed location and
-the phone has a recent position, the map shows where you are and lists nearby
-sites first. The view does not follow you as you move.
+## Reports from the water
 
-**Weather radar.** The rain-cloud button shows National Weather Service radar
-around the selected launch site, labeled with the time of the picture. Press play
-to replay the last 90 minutes. The picture reaches about 200 miles from the
-launch site, and everything beyond it is gray. Radar cannot see far offshore, so
-no color there does not mean no rain. Radar needs a signal, and the map says
-**Radar unavailable** when it has no picture from about the last 30 minutes. The
-radar request includes the launch site's position rounded to half a
-degree, never your phone's position. On an iPhone, the map switches to the simple
-outline while radar is on.
+Press **Report current conditions** on a site page to say how it is out there. You
+can add wind, waves, visibility and notes. Other signed-in users see your report
+with your display name. A report is what one person saw. It is not checked, it is
+not a forecast, and nobody responds to a call for help there.
 
-## Reports, species, and regulations
+## Launch sites in the phone app
 
-A signed-in user can submit a site-detail **Community Report** with a 1–5
-condition rating and optional notes about wind, waves, or visibility. The
-recent list is for that site and covers the last 24 hours. Reports are
-attributed observations, not verified sensor readings, an official forecast,
-or an emergency channel.
+The app is in testing and not open to everyone yet. See
+[Mobile app](/dontdiefishing/mobile-app).
 
-The separate public **Regulations** catalog provides selected saltwater
-references, species search, status filters, and cited source links. Some species
-pages include sourced field-guide details; those are educational references,
-not a species identification guarantee, legal size limit, or gear
-recommendation. Check the current official rule and any local closure before
-fishing or retaining a catch. **VERIFY** means the app cannot establish the
-current status; it does not mean open.
+**Sites** has buttons for the regions, your saved sites and **Near Me**, which
+sorts by distance and asks for your location. **Map** opens the map. It is on
+iPhone, and on Android in builds that include it. Tap a marker to see the site's
+card, then **View Conditions** or **Directions**.
 
-See [Safety & conditions](/dontdiefishing/safety-conditions),
-[Fishable Days](/dontdiefishing/fishable-days),
-[Fishing regulations](/dontdiefishing/regulations), and
-[Getting started](/dontdiefishing/getting-started).
+**Background.** An iPhone uses Apple Maps. Android draws an outline of the land
+that is stored in the app. It is approximate and disappears when you zoom in
+close. The map needs a connection to load sites and verdicts, and it is not a
+chart.
+
+**Your location.** The map asks for it only when you tap the location button. If
+you allowed it before and the phone has a recent position, the map shows where you
+are. It does not follow you as you move.
+
+**Weather radar.** The rain cloud button shows National Weather Service radar
+around the selected site, with the time of the picture. Press play for the last 90
+minutes. The picture reaches about 200 miles from the site, and everything beyond
+it is gray. Without a picture from about the last 30 minutes the map says **Radar
+unavailable**. The request for radar holds the launch site's rough position, never
+yours.
+
+See [Fishable Days](/dontdiefishing/fishable-days) to compare the days ahead, and
+[Fishing regulations](/dontdiefishing/regulations) for the rules.

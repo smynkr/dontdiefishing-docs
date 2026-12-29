@@ -1,144 +1,132 @@
 ---
 title: "How scoring works"
-description: "The DontDieFishing planning score: available inputs, vessel thresholds, signal normalization, weights, freshness, and hard vetoes."
+description: "How DontDieFishing turns wind, waves, warnings and other readings into GO, CAUTION or NO-GO for your boat."
 ---
 
-The shared scorer converts available launch-site conditions into a 0–100
-planning score for the selected vessel. Lower is lower modeled risk. The order
-is: choose default and custom vessel thresholds, choose the profile and custom
-weights, check hard vetoes, build the available signal rows, renormalize their
-weights, then round, clamp, and classify the result.
+Each verdict compares the readings for a launch site with the limits of your
+boat. It comes with a risk number from 0 to 100. Lower is better.
+
+| Risk | Verdict | What it means |
+| ---: | --- | --- |
+| 0–39 | **GO** | Low risk from the readings we have. It is not permission to launch. |
+| 40–59 | **CAUTION** | Something needs a closer look. Read the reason under the verdict. |
+| 60–100 | **NO-GO** | High risk, or one thing that rules out the day by itself. |
 
 <Warning>
-  This is a planning model, not a probability, forecast guarantee, navigation
-  instrument, or authorization to launch. Forecasts are uncertain; a stale score,
-  missing signal, or incomplete source set is not evidence of safe conditions.
-  Verify current official guidance and conditions before departure.
+  A verdict is planning help. It does not know everything about the water you
+  will cross, and it never tells you that a bar is safe to cross. Check the
+  official forecast and marine warnings before you leave.
 </Warning>
 
-## Status bands
+## What sets the verdict
 
-| Final score | Status | How to read it |
-| ---: | --- | --- |
-| 0–39 | **GO** | Lower modeled risk from the scored inputs that were available. |
-| 40–59 | **CAUTION** | Elevated modeled risk; inspect the contributing signals. |
-| 60–100 | **NO-GO** | High modeled risk. A hard veto also returns 100 / NO-GO. |
+1. **Some things force NO-GO.** Examples are a Small Craft Advisory, or waves
+   more than one and a half times your limit. The risk is then 100 and nothing
+   is added up. See [what forces NO-GO](/dontdiefishing/safety-conditions#what-forces-no-go).
+2. **The other readings are added up.** Some count for more than others.
+3. **Some things rule out GO.** The risk is then never below 40.
 
-## Signals
+### What makes it at least CAUTION
 
-The web aggregator uses the following inputs when available:
+- Any reading at or past one of your limits, even if everything else is calm.
+- A Coast Guard bar restriction meant for boats shorter than yours.
+- An advisory or warning on water you cross past the launch, if it is one that
+  would force NO-GO at the launch.
+- Marine warnings that could not all be read.
+- No wind reading, neither from the forecast nor from the buoy.
 
-| Signal | Source and scoring behavior |
+Several readings close to your limits can also add up to CAUTION or NO-GO.
+
+## Your boat's limits
+
+The type of boat sets the starting limits. To change them, edit the boat in
+**Settings** under **Your own limits**.
+
+| Boat | Wind | Gusts | Waves | Visibility | Current | Water | Lightning risk |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Powerboat | 25 kt | 35 kt | 6 ft | 1 mi | 4 kt | 45 °F | Moderate |
+| Sailboat | 30 kt | 40 kt | 8 ft | 1 mi | 4 kt | 45 °F | Moderate |
+| Kayak | 15 kt | 20 kt | 2 ft | 0.5 mi | 2 kt | 55 °F | Low |
+| Paddleboard | 15 kt | 20 kt | 2 ft | 0.5 mi | 2 kt | 55 °F | Low |
+
+For visibility and water temperature, lower is worse. You cannot change the
+lightning limit. High lightning risk is NO-GO for every boat.
+
+Enter your boat's length too. Without it, every Coast Guard bar restriction
+counts as covering your boat.
+
+## Waves
+
+### Steep waves count as higher
+
+Short, steep waves are harder on a small boat than long swell of the same
+height. When the buoy reports a wave period, a steep sea counts as 1.25 times
+its height, and a very steep sea as 1.5 times. With a 6 ft limit, 5 ft at
+7 seconds is at least CAUTION. 5 ft at 14 seconds is under the limit.
+
+The rule that forces NO-GO uses the height itself, not the raised one.
+
+### When the buoy has no wave reading
+
+The wave forecast for this hour, at the buoy's own spot, stands in. If that spot
+has no forecast, the one at the launch site is used. The verdict calls it a
+forecast. It has no wave period, so it cannot count as steep.
+
+Without a reading or a forecast, the verdict says that your wave limit could not
+be checked. It does not mean the water is calm.
+
+### Minimum wave period
+
+You can also give a boat a **Minimum wave period**, from 3 to 12 seconds. It is
+off until you set it. Waves of 1 ft or more with a shorter period then make the
+verdict CAUTION or worse. If there is no usable period, the verdict says this
+limit could not be checked. Days ahead are never checked against it.
+
+## How the readings add up
+
+Each reading gets its own risk from 0 to 100:
+
+| Reading | How its risk grows |
 | --- | --- |
-| Wind / gusts | NWS forecast, with NDBC buoy fallback for missing values; the higher normalized wind/gust risk is used. |
-| Waves / swell | NDBC buoy first, with NWS grid waves as fallback; wave height is scored. Period and swell direction are display details. |
-| Marine warnings | Active NWS alert text is shown; the scorer normalizes recognized warning language and some phrases veto. |
-| Visibility | NWS forecast; unavailable where the forecast does not provide a usable value. |
-| Tidal current | NOAA CO-OPS current prediction, only where a station and bin are configured. |
-| Lightning | NWS forecast text mapped to none, low, moderate, or high. High is a hard veto. |
-| Precipitation | NWS forecast probability, clamped to 0–100. |
-| Water temperature | NOAA CO-OPS first, then NDBC buoy where configured. |
-| UV index | EPA UV data. |
-| Water quality | Present in the shared model, but the current aggregator supplies `null`; it is unavailable. |
-| Travel time | Optional scorer input; scales from 0 at 0 minutes to 100 at 120 minutes. |
+| Wind, gusts, waves, current | 0 in calm, 70 at your limit, 100 at one and a half times your limit. The worse of wind and gusts counts. Steep waves use their raised height. |
+| Visibility | 0 at 10 miles or more, 70 at your limit, 100 at half your limit. |
+| Water temperature | 0 at 70 °F or warmer, 70 at your limit, higher below it. |
+| Marine warnings that do not force NO-GO | 40 for an advisory, 70 for a watch, 100 for a warning, 70 for a bar restriction meant for shorter boats. The highest counts. |
+| Lightning risk | 0 for none, 30 for low, 70 for moderate. |
+| Rain | The chance of rain. |
+| UV | 0 at index 0, 70 at index 8, 100 at index 12. |
 
-Tide height/phase, sunrise/sunset, air temperature, wave period, and swell
-direction can be shown in the conditions view but are not weighted score rows.
-The current aggregator does not use USGS streamflow.
+The **Scoring style** of your boat sets how much each one counts. It does not
+change your limits.
 
-## Vessel thresholds
-
-Default thresholds are adjusted by the selected vessel type; custom thresholds
-can override them.
-
-| Vessel type | Wind (kts) | Gust (kts) | Waves (ft) | Visibility (mi) | Current (kts) | Water temperature (°F) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Powerboat | 25 | 35 | 6 | 1 | 4 | 45 |
-| Sailboat | 30 | 40 | 8 | 1 | 4 | 45 |
-| Kayak | 15 | 20 | 2 | 0.5 | 2 | 55 |
-| Paddleboard | 15 | 20 | 2 | 0.5 | 2 | 55 |
-
-There is no vessel-specific lightning threshold. High lightning risk is a hard
-veto for every vessel.
-
-## Normalization and weights
-
-Wind, gusts, wave height, and tidal current use a piecewise scale: 0 at the
-ideal value, 70 at the vessel threshold, and 100 at 1.5 times that threshold.
-Visibility and water temperature use inverse scales: visibility is 0 at 10
-miles, 70 at its threshold, and 100 at half the threshold; water temperature is
-0 at 70°F, 70 at its threshold, and 100 at half the threshold.
-
-Lightning maps to none = 0, low = 30, moderate = 70, high = 100. Precipitation
-is its percentage. UV rises from 0 at index 0 to 70 at index 8 and 100 at 12.
-Marine warning text maps advisory = 40, watch = 70, warning = 100; the highest
-recognized warning is used, and an unrecognized non-empty warning defaults to
-40. Water-quality values have model mappings but are unavailable from the
-current aggregator.
-
-The three profiles use these base weights before missing signals are removed:
-
-| Signal | Cautious | Moderate | Experienced |
+| Reading | Cautious | Moderate | Experienced |
 | --- | ---: | ---: | ---: |
-| Wind / gusts | 22% | 20% | 15% |
-| Waves / swell | 20% | 18% | 14% |
+| Wind and gusts | 22% | 20% | 15% |
+| Waves | 20% | 18% | 14% |
 | Marine warnings | 18% | 15% | 12% |
 | Visibility | 12% | 12% | 12% |
 | Tidal current | 8% | 10% | 12% |
-| Lightning | 8% | 8% | 8% |
-| Precipitation | 4% | 5% | 7% |
-| Water quality | 3% | 4% | 5% |
-| UV index | 2% | 3% | 5% |
+| Lightning risk | 8% | 8% | 8% |
+| Rain | 4% | 5% | 7% |
+| UV | 2% | 3% | 5% |
 | Water temperature | 2% | 3% | 5% |
-| Travel time | 1% | 2% | 5% |
 
-Custom weights override profile defaults. Missing numeric signals do not
-contribute; the remaining available weights are redistributed proportionally.
-Therefore the same physical conditions can produce a different score for a
-different vessel, profile, or available signal set.
+The columns add up to less than 100%. The rest is set aside for water quality
+and travel time, which the app does not have.
 
-An empty marine-warning list is an exception to missing-input handling: it is
-always treated as available and normalizes to zero, even when a warning fetch
-failed. The forecast failure fallback can also report `"none"` for lightning.
-With all numeric conditions unavailable and only those defaults remaining, the
-scorer can return **0 / GO**, not **NO DATA**. Snapshot freshness is determined
-separately and can still be **FRESH**. Read the [missing-source
-warning](/dontdiefishing/safety-conditions#freshness-and-confidence); an apparently
-favorable score is not evidence that the missing hazards were absent.
+A missing reading is left out, and its share goes to the others. Only the wind
+cannot be missing: without it, the verdict is never GO. The same water
+can therefore score differently with fewer readings, another boat or another
+style. To see what counted, open a launch site and look at **What makes up the
+risk**.
 
-## Hard vetoes
+## Planned trips and days ahead
 
-Veto checks run before weighted scoring. A matching veto returns `100`,
-**NO-GO**, `vetoed: true`, a reason, and no weighted signal breakdown:
+- **A planned trip** gets a verdict for its own hours, today and tomorrow only.
+  See [Trip plans and safety](/dontdiefishing/trips-and-safety).
+- **A day ahead** counts the highest wave forecast for that day, but never marine
+  warnings. A good one reads **Looks good**, never GO. See
+  [Fishable Days](/dontdiefishing/fishable-days).
 
-- A marine warning contains **small craft advisory**, **hurricane**,
-  **tropical storm**, **gale warning**, **storm warning**, **hurricane warning**,
-  or **hurricane watch**.
-- Lightning risk is **high**.
-- Wind, gusts, waves, or tidal current exceed 1.5 times the selected threshold.
-- Visibility is below half its selected threshold.
-- Water temperature is below 75% of its selected threshold.
-
-A warning in the UI is not automatically a veto: only the listed phrases do so.
-Check current official NWS guidance. Fishing regulation closures are separate
-from these score vetoes and must be verified with the relevant authority.
-
-## Freshness, forecast confidence, and missing data
-
-The web verdict labels snapshot age **FRESH** through 15 minutes, **AGING** from
-more than 15 through 30 minutes, and **STALE** after 30 minutes. Missing,
-invalid, or future timestamps are **NO DATA**. The authenticated conditions
-endpoint uses only an under-30-minute cache; otherwise it fetches new data and
-returns an error if the aggregate fetch fails. The site detail marks a displayed
-last-known result as stale and offers a retry when an update fails.
-
-The separate **HIGH / MED / LOW** label measures the fraction of score signals
-available, not the probability that a forecast or verdict is correct. A recent
-`fetched_at` timestamp does not guarantee every provider succeeded. Some source
-failures can leave warnings or forecast fields unknown.
-
-Forward Fishable Days results use NWS forecast windows, not live marine
-measurements. If a day lacks usable wind data or complete hourly forecast
-coverage, the score is unavailable rather than a best-case GO. Future-day
-scores omit active marine warnings, waves, tide/current, water temperature, and
-UV. See [Fishable Days](/dontdiefishing/fishable-days) and [Safety & conditions](/dontdiefishing/safety-conditions).
+For where the readings come from and how old they can be, see
+[Safety & conditions](/dontdiefishing/safety-conditions).

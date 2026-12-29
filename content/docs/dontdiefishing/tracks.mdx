@@ -1,61 +1,61 @@
 ---
 title: GPS tracks
-description: Record a mobile GPS session, recover uploads after network failure,
-  replay it on the web, and export a finalized GPX track.
+description: Record your trip with the phone app, even without a signal, then
+  replay it on the web and export it as a GPX file.
 ---
 
 import { BookOpen, Rocket } from 'lucide-react';
 
+A track is the path of your boat on a trip, with its distance, time and speeds.
+You record it with the phone app and can replay it on the website under
+**Tracks**.
+
 <Callout type="warn">
-  The mobile app has no public App Store or Google Play build according to the
-  repository's release record. Track behavior below describes current source
-  code, not a verified public mobile release or device-tested service.
+  Tracks need the phone app, which is in testing and not open to everyone yet. See
+  [Mobile app](/dontdiefishing/mobile-app).
 </Callout>
 
-A mobile GPS session can be linked to a planned trip or started as an ad-hoc
-recording. Finalized sessions can be reviewed on the authenticated web app's
-**Tracks** page.
+## Start and stop a recording
 
-## Start a recording and location permissions
+In the app, open **Trips**. Press **Record** on a coming trip, or **Record without
+a trip**. Press **Stop GPS** when you are done. You need to be signed in, but you
+do not need a signal to start, record or stop.
 
-Open **Trips** in the mobile app and select **Record** on a trip, or start an
-ad-hoc session. You need to be signed in, but you do not need a signal to start,
-record, or stop.
+You must allow location while you use the app. On Android, the app first explains
+how it uses your location. It also asks for location all the time, which is
+optional:
 
-You must allow location while using the app. The app also asks for all-the-time
-access, which is optional:
-
-| Phone       | Without all-the-time access                                                                                                                                                                                                           |
+| Phone       | Without location all the time                                                                                                                                                                                                         |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **iPhone**  | Records only while the app is open. Choose **Always** to keep recording while the phone is locked or you use another app. Even then, an iPhone may pause while the boat sits still, so open the app and check when you get under way. |
-| **Android** | Keeps recording while the phone is locked, behind an ongoing notification.                                                                                                                                                            |
+| **Android** | Keeps recording while the phone is locked, with a notification that stays on screen.                                                                                                                                                  |
 
-On Android, a permission prompt or the lock screen can cover the app just as
+On Android, a permission question or the lock screen can cover the app just as
 recording starts. Android may then stop the recording when the phone locks. Open
 the app again and it retries, but the part it missed is not recorded.
 
-The recorder uses phone GPS, samples about once per second while the app is open
-and more slowly in the background, and skips points that have moved less than
-roughly five metres. Speed and course are included when supplied by the device.
+The app takes a position about once a second while it is open, and less often in
+the background. It skips positions less than about 5 meters apart.
 
-One track holds up to 20,000 points. After about three hours under way with the
-app open, the app starts saving points further apart, so that one track has room
-for more than three days. If a track fills up, or the phone runs out of space, the
-app sends you a notification, if you allow them.
+One track holds up to 20,000 positions. After about three hours under way with the
+app open, the app saves them further apart, so one track has room for more than
+three days. If a track is full or the phone runs out of space, you get a
+notification, if you allow them.
 
-Stop the recording when the session is complete; the app uploads points in
-batches and finalizes the track.
+## The way back on your lock screen
 
-## Offline recording and retry
+While a trip records near a launch site the app knows, an iPhone shows the
+distance and time back to the ramp on the lock screen. Android shows them in a
+silent notification. After 5 minutes without a new position the distance and time
+are hidden, because they would be out of date.
 
-Track points are kept on the phone while recording. If the app cannot upload or
-finish the track when you stop, it keeps the track on the phone. It tries again
-the next time you open the app with a signal, signed in to the same account.
-Recordings that were interrupted are handled the same way. Uploads wait while
-**Low-Data Mode** in On-Water Copilot is on.
+## Tracks that have not uploaded
 
-You can record more tracks before the earlier ones have uploaded. Each stays on
-the phone until its upload is complete.
+A track stays on the phone until all of it has uploaded. If that fails when you
+stop, the app tries again the next time you open it with a signal, signed in to
+the same account. A recording that was cut off is handled the same way. You can
+record more tracks in the meantime. Uploads wait while **Low-Data Mode** in
+On-Water Copilot is on.
 
 <Callout type="warn">
   If you sign out, sign back in to the same account within 30 days of recording,
@@ -65,37 +65,40 @@ the phone until its upload is complete.
 
 ## Replay on the web
 
-Tracks are kept for 30 days. A track recorded for a trip is kept longer once that
-trip has a confirmed logbook entry. To keep any other track, export it.
+Open **Tracks**. **Your tracks** lists the latest 20, newest first. A track
+without a launch site is called **Recorded track**. One that has not ended says
+**Still recording**.
 
-Sign in and open **Tracks**. The recent-session list shows up to 20 sessions,
-newest first, with a linked launch site or **Ad-hoc session**. Open sessions are
-marked **LIVE**. Replay includes the path map, play/pause, a progress control,
-elapsed time, 1× / 2× / 4× speeds, current playhead speed, and a speed profile.
+Press **Play**, or drag the slider. At 1× a long track plays in one minute. You can
+also choose 2× and 4×. The page shows distance, time from start to end, top and
+average speed, and the speed along the track.
 
-Metrics can include distance in nautical miles, duration, maximum and average
-speed in knots, point count, and a current score/status when the linked trip's
-launch-site conditions can be loaded. These conditions are current at replay
-time, not proof of what the weather was during the recorded track. An ad-hoc
-track without a linked launch site has no site-based live score.
+- **Other boats nearby** lists up to three of the nearest boats at that point of
+  the replay, if AIS signals were recorded. You can show their paths on the map.
+  Boats that send no AIS signal are missing.
+- **Air pressure and boat motion** and **Your drift passes and pins** are seen
+  only by you.
+- The conditions at the launch site are for right now, not for the day of the
+  track.
 
-When recorded AIS data is available, **AIS nearby** shows up to the three
-closest contacts at the playhead, and **SHOW AIS TRACKS** displays recorded AIS
-paths. AIS is absent when the session has no AIS records.
+## How long tracks are kept
 
-## Export GPX
+We keep a track for 30 days. If it belongs to a trip with a confirmed
+[logbook](/dontdiefishing/logbook) entry, we keep it longer. Export any other track
+you want to keep.
 
-A **finalized** track can be downloaded with **EXPORT GPX**. An open track must
-be finalized first. The export is a GPX 1.1 track file and is capped at 20,000
-points; a failed export reports an error so you can retry. The control is not
-disabled as a placeholder.
+## Export a GPX file
+
+Open the track on the web and press **Export GPX file**. You can do that once the
+recording has ended. The file holds up to 20,000 positions and opens in most chart
+and map programs. If the export fails, try again.
 
 <Cards>
   <Card icon={<BookOpen />} title="Logbook" href="/dontdiefishing/logbook">
-    Add catches and trip details, then link a track to an entry.
+    Add your catches to the trip.
   </Card>
 
-  <Card icon={<Rocket />} title="Getting started" href="/dontdiefishing/getting-started">
-    Configure a vessel, browse launch sites, and plan a trip.
+  <Card icon={<Rocket />} title="Mobile app" href="/dontdiefishing/mobile-app">
+    See what else the phone app does.
   </Card>
 </Cards>

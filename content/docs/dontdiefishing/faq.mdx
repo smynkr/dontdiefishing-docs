@@ -1,170 +1,171 @@
 ---
 title: FAQ & troubleshooting
-description: Answers about DontDieFishing accounts, launch sites, conditions,
-  forecasts, regulations, location permissions, alerts, and tracks.
+description: Answers about DontDieFishing accounts, launch sites, verdicts,
+  forecasts, location, alerts and tracks.
 ---
-
-Common questions about the DontDieFishing web app and mobile functionality
-present in source code.
 
 ## Plans and accounts
 
 ### Is DontDieFishing free?
 
-The current source lists Free access to core launch-site, condition, and trip
-screens. Pro adds a seven-day Fishable Days response, week-ahead comparison, and
-a next-GO-day summary. The app currently lists $4.99/month or $39.99/year; the
-current checkout display is authoritative and can change.
+Yes. Free covers launch sites, today's verdicts, trips, trip alerts and the
+logbook. Pro costs $4.99 a month or $39.99 a year and adds:
+
+- the next seven days at your saved sites, and your next good day
+- alerts about those days
+- photos in your logbook
+- catch patterns
+- with yearly billing, a free NFC tag kit mailed to a US address
+
+See [Account & billing](/dontdiefishing/account-billing).
 
 ### How do I create an account?
 
-Use **Sign up** with email and password or an available provider. Google is
-available; Apple sign-in is shown only when its provider is configured. Email
-confirmation may be required before the first sign-in. Protected app pages
-require an authenticated session.
+Choose **Start free**, then use Google or your email and a password of at least 8
+characters. Apple sign-in shows only where it is available. If you use your email,
+you may have to confirm it before you can sign in.
 
-### Is there a public mobile app?
+### Is there a phone app?
 
-The repository's release status says no public App Store or Google Play build
-has reached users. Source code for mobile screens is not proof of store
-availability. Use the web app unless current official store listings confirm a
-release.
+Yes, but it is in testing and not open to everyone yet. It is not in the App Store
+or on Google Play. The website works in your phone's browser and needs a
+connection. See [Mobile app](/dontdiefishing/mobile-app).
 
-## Launch sites, location, and privacy
+## Launch sites, location and privacy
 
 ### Do I need to share my location to browse sites?
 
-No. Browse Launch Sites by region. The web map uses the selected region's map
-view and its security policy disables browser geolocation. While you browse
-sites, the mobile app asks for your location only if you tap **Near Me** in the
-site list or the location button on the map. You can deny it and still browse
-every site.
+No. The phone app asks while you browse only if you tap **Near Me** in the site
+list or the location button on the map. You can say no and still see every site.
+The website asks in one place only: a Mayday card, so that your crew can read out
+the position.
 
-If you have already allowed location for the app, the map and On-Water Copilot
-read your position when you open them, without asking again.
+### What happens if I deny location in the phone app?
 
-### What happens if I deny location permission?
+You can still browse sites. These need your location:
 
-You can still browse sites. These features of the mobile app need location:
-
-- **GPS tracks:** recording cannot start until you allow location while using
-  the app. All-the-time access is optional, but without it an iPhone records
-  only while the app is open. See [GPS tracks](/dontdiefishing/tracks).
+- **GPS tracks:** recording cannot start without it. See
+  [GPS tracks](/dontdiefishing/tracks).
 - **Anchor Watch:** it does not turn on. See [What does Anchor Watch
   need?](#what-does-anchor-watch-need)
 - **Ramp Reminders:** they need **Always** on an iPhone or **Allow all the time**
   on Android.
-- **Other On-Water Copilot tools** that use your position, such as bite pins and
-  satellite check-ins.
+- **Other On-Water Copilot tools** that use your position, such as **Catch Pin**.
 
 During a trip with check-in on, your last known position may be saved and sent
-to your shore contact if you are overdue.
+to your shore contacts if you are overdue.
 
 ### What does Anchor Watch need?
 
-Anchor Watch is part of On-Water Copilot in the mobile app. It has not been
-verified on real phones, so do not rely on it as your only anchor alarm. It
-needs:
+Anchor Watch is part of On-Water Copilot in the phone app, which is still in
+testing. Do not rely on it as your only anchor alarm. It needs:
 
-- **Location access.** If it is denied, Anchor Watch does not turn on, and the
-  app offers to open Settings.
-- **An accurate position.** Anchor Watch does not start without one. Move to open
-  sky and try again.
-- **"Always" location on an iPhone.** Without it, Anchor Watch cannot check your
-  position while the phone is locked or you use another app. The app tells you so
-  before it starts. If you choose **Start Anyway**, leave the app open: it keeps
-  the screen on until you stop. If you lock the phone or switch apps, an **ANCHOR
-  WATCH STOPPED** alarm should sound about two minutes after the checks stop, and
-  nothing is watching your anchor until you open the app again.
-- **Notifications, and alarms if your iPhone asks.** Keep the volume up. Silent
-  mode or Do Not Disturb can still block the alarm on some phones.
+- **Location access.** Without it, Anchor Watch does not turn on, and the app
+  offers to open Settings.
+- **An accurate position.** Without one it does not start. Move to open sky and
+  try again.
+- **"Always" location on an iPhone.** Without it, Anchor Watch stops when you lock
+  the phone or switch apps. The app tells you so first. If you choose **Start
+  Anyway**, leave the app open. It keeps the screen on.
+- **Notifications, and alarms if your iPhone asks.** Keep the volume up. Do Not
+  Disturb can block the alarm on Android. On an iPhone without alarms allowed, or
+  before iOS 26, silent mode and Do Not Disturb can both block it.
+
+If position checks stop, an **ANCHOR WATCH STOPPED** alarm should sound about two
+minutes later. Nothing is watching your anchor until you open the app again.
 
 ### Are saved or custom sites public?
 
-Saving a curated site changes only your account's saved list. A custom launch
-site that you place on the web map is owner-scoped, non-curated, and automatically
-saved to the creating account; it is not a public suggestion or a shared map
-submission. A float-plan link explicitly shares that trip's launch site and plan
-details with anyone holding the link. Do not post the link publicly; revoke it
-when no longer needed. See [Finding spots](/dontdiefishing/finding-spots) and
+No. Your saved list and any launch site you add are visible only to your account.
+The exception is a float plan you share: anyone with the link can see that trip's
+launch site and details. Stop sharing when it is no longer needed. See
+[Finding spots](/dontdiefishing/finding-spots) and
 [Trip plans and safety](/dontdiefishing/trips-and-safety).
 
-### Can other users read recorded GPS tracks?
+### Can other users see my GPS tracks?
 
-Other users cannot read your recorded tracks or their GPS points; access is
-scoped to the owning account. See [GPS tracks](/dontdiefishing/tracks).
+No. Only your account can open them. See [GPS tracks](/dontdiefishing/tracks).
 
 ### Does the app recommend tackle or fishing gear?
 
-No fishing-tackle recommendation catalog is documented in the current app
-routes. The web app has vessel profiles and personal vessel records such as
-notes, maintenance, photos, and documents; those are not tackle advice.
+No.
 
-## Scores, forecasts, and regulations
+## Verdicts, forecasts and rules
 
-### Why is a score missing, stale, or incomplete?
+### Why is there no verdict?
 
-A dash or **NO DATA** can mean that no timestamped trusted snapshot is available.
-**STALE** means the last result is more than 30 minutes old. Some sources can be
-unavailable even when the snapshot has a timestamp. Reconnect, refresh or retry,
-check the age and available-signal count, and verify directly with NWS or NOAA.
-Never read a missing value as safe.
+- **No current verdict** on a launch site means the last check is more than 30
+  minutes old, or there are no conditions right now. Press **Check again** or
+  **Try again**.
+- **Not yet** on a trip means it is more than a day away. Checks start the day
+  before.
+- **Unknown** on a trip means the last check is too old to go by.
 
-### Are forecasts guarantees? Does GO mean I can launch?
+Until there is a verdict, use the official forecast and marine warnings.
 
-No. Forecasts are probabilistic and future scores omit some live marine inputs,
-including active warnings, waves, tides, currents, water temperature, and UV.
-**GO** is a modeled result from available inputs, not a safety clearance. Check
-current official warnings and conditions immediately before departure.
+### Why does it say a limit could not be checked?
 
-### Does a regulation status prove a closure or open season?
+There is no reading to compare with your limit. If the buoy has no current wave
+reading, the wave forecast for this hour stands in, and the verdict calls it a
+forecast. Without either, it says your wave limit could not be checked. Never read
+a missing value as safe. See
+[When a reading is missing](/dontdiefishing/safety-conditions#when-a-reading-is-missing).
 
-No. The catalog contains selected cited saltwater-rule references. **VERIFY**
-means the app cannot establish current status; it is neither OPEN nor CLOSED.
-Even **OPEN** or **CLOSED** can be superseded by an emergency order or local
-restriction. Follow the linked authority before fishing or keeping a catch.
+### Does GO mean I can launch?
 
-### What do tides show?
+No. GO means low risk from the readings the app has. It is not clearance, and it
+never means a bar is safe to cross. Check the official warnings and conditions
+right before you leave.
 
-Tide height/phase is based on NOAA CO-OPS predictions where a station and site
-timezone are configured; current predictions may be unavailable. It is not a
-measured local water level. Future Fishable Days scores do not include tides or
-tidal current.
+### Why does a good day ahead say "Looks good" and not GO?
+
+Because marine warnings are never part of a day ahead. It counts wind, weather and
+the highest forecast wave of the day, and leaves out tides, current, water
+temperature and UV. See [Fishable Days](/dontdiefishing/fishable-days).
+
+### Does the app tell me for sure that a season is open?
+
+No. It lists selected saltwater rules with their official source. If a rule cannot
+be confirmed, the app tells you to verify it, which means neither open nor closed.
+An emergency order or local rule can change a season at any time. Check the
+official source before you fish or keep a catch. See
+[Fishing regulations](/dontdiefishing/regulations).
+
+### What does the tide show?
+
+The predicted time and height of the next high or low. It is not the height of the
+water now, and it is not part of the verdict.
 
 ## Reports and alerts
 
-### Are Community Reports official hazard reports?
+### Are reports from the water official?
 
-No. The site-detail form accepts a 1–5 condition rating with optional wind,
-waves, visibility, or notes; it lists recent reports from the last 24 hours.
-These are attributed user observations, not verified sensor data, official
-forecasts, or an emergency-response channel.
+No. **Reports from the water** are what other users say they saw in the last 24
+hours. Nobody checks them, and they do not change the verdict. Do not use them to
+call for help.
 
 ### Why are alerts not arriving?
 
-Web Push requires a signed-in browser with HTTPS notification permission and an
-active subscription. Saved-site events are transition-based, not continuous.
-Monitored trips are checked every 30 minutes and can create a separate status
-event. Do not assume a push was seen or that its conditions remain current.
-Native push code is not verified for a public store release; saved-site alerts
-do not use email or SMS.
+Alerts must be turned on for each device: open **Settings**, find **Alerts on this
+device** and press **Turn on**. On an iPhone or iPad, add the site to your Home
+Screen first. You hear about changes, not every check, and trips are checked only
+today and tomorrow. See [Alerts](/dontdiefishing/alerts#no-alerts).
 
-## Network and replay
+## Connection and tracks
 
-### The app says it cannot connect
+### Does the website work without a signal?
 
-Reconnect and use the page's **Retry** or refresh action. The offline web app
-may display cached content; verify that condition age is current before relying
-on it. A failed data request is not a GO result.
+No. Your pages and new conditions need a connection. A page that is already open
+says **You're offline**, and what it shows may be out of date. Check before you
+lose signal.
 
 ### Why can't I export a GPS track?
 
-Only a finalized track can be exported. Finish recording, wait for finalization,
-then choose **EXPORT GPX** on the web replay. The file is capped at 20,000
-points. Mobile recording depends on foreground location permission and the
-mobile app's release status.
+The track must be finished first. Then open it on the website and choose **Export
+GPX file**. A file holds at most 20,000 points. See
+[GPS tracks](/dontdiefishing/tracks).
 
 ## Contact
 
-For product bugs, data corrections, or feature requests, contact
+For problems, wrong data or ideas, write to
 [support@dontdiefishing.com](mailto:support@dontdiefishing.com).
