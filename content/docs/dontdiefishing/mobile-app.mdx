@@ -112,6 +112,9 @@ show on a locked phone.
   keep the app open. It keeps the screen on.
 - If the phone shuts the app down during Anchor Watch, an alarm should sound about
   two minutes later.
+- If your sign-in ends during Anchor Watch, for example because you set a new
+  password, it stays on until you stop it. That takes iPhone test build 12 or
+  Android test build 13. Older builds stop it without a sound.
 
 Keep someone on watch, and keep the phone charged with the volume up.
 
@@ -126,8 +129,10 @@ set it.
 **Device Notifications** turns alerts on for this phone. An alert can still fail to
 arrive. See [Alerts](/dontdiefishing/alerts).
 
-**Sign Out** tells you if tracks have not uploaded yet. Pro, billing, NFC tags and
-account deletion are on the website.
+**Sign Out** signs out this phone. First it tells you if tracks have not uploaded
+yet, and what it stops, such as Anchor Watch. Before iPhone test build 12 and
+Android test build 13, it also signs out your other devices. Pro, billing, NFC
+tags and account deletion are on the website.
 
 <Cards>
   <Card icon={<Route />} title="GPS tracks" href="/dontdiefishing/tracks">
