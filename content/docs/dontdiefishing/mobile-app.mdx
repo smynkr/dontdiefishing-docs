@@ -1,103 +1,141 @@
 ---
 title: Mobile app
-description: Review the DontDieFishing mobile code's dashboard, launch-site
-  browsing, trip plans, vessel settings, reports, and GPS tracks.
+description: "What the DontDieFishing phone app does: verdicts, trips, GPS
+  tracks, the logbook and tools for on the water."
 ---
 
-import { CalendarClock, Rocket, Route } from 'lucide-react';
+import { BookOpen, Rocket, Route } from 'lucide-react';
 
 <Callout type="warn">
-  **Release boundary (source status recorded 2026-12-25):** no public App Store
-  or Google Play build has reached users. The screens below describe features
-  present in the current repository source; that is not proof of a store release
-  or physical-device verification. Recheck official distribution before relying
-  on mobile availability. Native push sending and the iOS widget also have
-  outstanding release/device verification.
+  The phone app is in testing and not open to everyone yet. It is not in the App
+  Store or on Google Play. The alarms described here were tested in phone
+  simulators, not yet on a real phone. Do not count on them as your only alarm.
 </Callout>
 
-The mobile app is organized around four bottom tabs:
+You sign in with the same account as on the website, so your boats, sites, trips
+and logbook are the same. The app has five tabs:
 
-| Tab           | What it does                                                                                                                                 |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dashboard** | Loads saved-site conditions and shows a next-trip panel. Refresh to request the saved-site list and conditions again.                        |
-| **Sites**     | Browse launch sites by region, save them, and open site details. The Map button is on iPhone, and on Android in builds that include the map. |
-| **Trips**     | Create or review trip plans and record a GPS track.                                                                                          |
-| **Settings**  | Manage account details, vessel profiles, alert preferences, and device-notification permission.                                              |
+| Tab           | What it does                                                                                                                              |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dashboard** | Verdicts for your saved sites. If you have several boats, tap one to see the verdicts for it.                                             |
+| **Sites**     | Find launch sites by region or with **Near Me**, save them and open them. **Map** is on iPhone, and on Android in builds that include it. |
+| **Trips**     | Plan a trip, share it, set up a check-in and record a GPS track.                                                                          |
+| **Logbook**   | Your entries and drafts, with catches and photos.                                                                                         |
+| **Settings**  | Your name, boats, limits, alerts and On-Water Copilot.                                                                                    |
 
-## Dashboard and site details
+## Verdicts and launch sites
 
-The Dashboard can show a saved site's current score/status, wind, waves,
-temperature, visibility, precipitation, and contributing signals. When no sites
-are saved, it directs you to Sites. A failed refresh clears the dashboard's
-cached verdict rather than presenting an old score as current.
+A site shows the verdict for your boat, the readings, the tide, the forecast,
+reports from other people and fishing rules. **Plan** starts a trip there. For the
+map and radar, see
+[Finding spots](/dontdiefishing/finding-spots#launch-sites-in-the-phone-app).
 
-Site detail can show the current vessel-specific verdict, freshness, signal
-breakdown, tide and daylight context, community reports, and available fishing
-regulation references. A missing value or score is not a safe result. Verify
-current official conditions and local rules before acting.
+**When the app cannot refresh**, it shows the last results it saved, up to 48
+hours old. A banner says **Offline** or **Live refresh unavailable**, and how old
+they are. An old GO is not a GO for now. Without a saved copy you get an error.
 
-An iOS Dashboard widget implementation exists in source, but the source release
-record still lists native-device validation as open. Do not rely on the widget
-or infer that it is available in a public store build.
+**When you are signed out without a signal**, the app opens **Saved Conditions**
+if your sites were saved on the phone. It shows the last known warnings and your
+next trip. Before you leave the dock, open On-Water Copilot, go to **Offline** and
+press **Update**.
 
-## Sites and the feature-gated map
+## Trips
 
-Sites browses curated launch sites with region pills. **Near Me** sorts them by
-distance and needs your location. Open a site or use its
-bookmark control to save or unsave it. Saving changes only after the request
-succeeds; on failure, the app shows an error and retains the prior state.
+Each coming trip has these buttons:
 
-The map is on iPhone, and on Android in builds that include it. It:
+- **Record** and **Stop GPS**: see [GPS tracks](/dontdiefishing/tracks).
+- **Check-In**: turn on **Enable overdue alert** and enter up to three emails and
+  a return time. When you are back, press **I'm Safe**. It needs a connection.
+- **Float Plan**: share a link to your plan, or take it back with **Revoke Link**.
+- **Calendar**, **Edit** and **Cancel**.
 
-- plots the union of curated and saved sites;
-- uses available batch scores for marker color and a neutral marker when a
-  score is unavailable;
-- shows a site's card when you tap its marker, with its score, **View
-  Conditions** to open the site, and **Directions**;
-- has buttons for weather radar, marine protected area boundaries, On-Water
-  Copilot, and your location; and
-- shows your anchor's swing circle while Anchor Watch is on, and your bite pin.
+[Trip plans and safety](/dontdiefishing/trips-and-safety) explains when your
+contacts are emailed and what they get.
 
-An iPhone uses Apple Maps, with **Hybrid**, **Standard**, and **Satellite**
-styles. Android draws a simple land outline stored in the app, which is
-approximate and disappears when you zoom in close. For radar and location
-details, see [Finding spots](/dontdiefishing/finding-spots#mobile-sites-and-its-optional-map).
+## On-Water Copilot
 
-The map still needs a connection to load sites and scores. It is not an offline
-catalog, marine chart, or navigation instrument. If the map cannot load, the app
-offers a retry or a way back to the list.
+Open it from **Settings** or from the map. It has four parts.
 
-## Trips, tracks, and Settings
+### Position
 
-The Trips tab supports trip plans and GPS track recording. Recording needs
-location while you use the app. All-the-time access is optional, but without it
-an iPhone records only while the app is open. See
-[GPS tracks](/dontdiefishing/tracks) for recording, recovery, and web replay.
+Your speed, course and GPS accuracy. While you record a trip near a launch site
+saved on your phone, **Getting Back** shows the distance and time to the ramp, and
+what comes first, such as sunset or your return time. It can also show what is
+known about the bar. It never tells you that a bar is safe to cross. Ask the Coast
+Guard on VHF before you cross.
 
-Settings can manage account display details and vessel profiles (Power, Sail,
-Kayak, or Paddle), choose a default vessel, and select Cautious, Moderate, or
-Experienced scoring. You can also set a vessel's own limits for wind, gusts,
-wave height, tidal current, visibility, and water temperature. Leave one blank
-to use the default for that type of vessel. A minimum wave period is off until
-you set one. Alert sensitivity and device push permission are separate:
-changing an account preference does not enable push on a device. The mobile
-source does not provide an in-app Pro purchase flow; subscription upgrades and
-billing management are on the web.
+### Offline
 
-Native push registration and delivery code is present, but the release record
-says device credentials and real-device delivery receipts remain unverified.
-Do not promise that mobile alerts will arrive. See [Alerts](/dontdiefishing/alerts).
+- **Saved on This Phone** keeps your sites for when you have no signal.
+- **Low-Data Mode** pauses track uploads, maps and updates when the signal is
+  poor. Check-ins and **Check Hazards** still work if you have a connection. A
+  check-in counts only when the app says it was received.
+
+### Watches
+
+- **Anchor Watch** sounds an alarm if the boat drifts outside its swing circle, or
+  if GPS stops for a minute. Enter the anchor line out and the water depth, then
+  press **Start Here**.
+- **Marine Reserve Alerts** warn you near areas with fishing rules, while a trip
+  records or Anchor Watch is on. The boundaries are for planning only.
+- **Pressure and Ride** warns about the pressure drop that comes before a squall,
+  while you record.
+- **Catch Pin** marks where you got a bite and steers you back. Only you see it.
+- **Ramp Reminders** reminds you to start a trip and to check in. It never checks
+  you in for you.
+
+### Overboard
+
+**MAN OVERBOARD** shows the words to say on VHF channel 16 and marks the spot. If
+your trip has a shore contact, it emails them after 35 seconds, unless you
+cancel. That needs a GPS position and a connection. Without a trip or a shore
+contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
+Call Mayday first.
+
+## What can silence an alarm
+
+Allow notifications when the app asks. If they are off, alarms cannot sound or
+show on a locked phone.
+
+| Phone                       | Anchor Watch alarm                                                            |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| **iPhone, iOS 26 or later** | Set to sound on silent and in Do Not Disturb, if you allow alarms when asked. |
+| **Older iPhone**            | Silent mode and Do Not Disturb can mute it.                                   |
+| **Android**                 | Rings at your alarm volume until you answer it. Do Not Disturb can block it.  |
+
+- On any iPhone, silent mode and Do Not Disturb can mute the man overboard alarm.
+- On an iPhone, Anchor Watch works with the phone locked only if location is set
+  to **Always**. Otherwise the app warns you first. If you press **Start Anyway**,
+  keep the app open. It keeps the screen on.
+- If the phone shuts the app down during Anchor Watch, an alarm should sound about
+  two minutes later.
+
+Keep someone on watch, and keep the phone charged with the volume up.
+
+## Settings
+
+Add a boat as **Powerboat**, **Sailboat**, **Kayak** or **Paddleboard**, with its
+length, a scoring profile and **Custom operating limits**. Leave a limit blank to
+use the default for that type of boat. **Minimum wave period** is off until you
+set it.
+
+**Notification Preferences** sets which changes at saved sites you hear about.
+**Device Notifications** turns alerts on for this phone. An alert can still fail to
+arrive. See [Alerts](/dontdiefishing/alerts).
+
+**Sign Out** tells you if tracks have not uploaded yet. Pro, billing, NFC tags and
+account deletion are on the website.
 
 <Cards>
-  <Card icon={<Rocket />} title="Getting started" href="/dontdiefishing/getting-started">
-    Create an account, configure a vessel, and plan from a launch site.
-  </Card>
-
   <Card icon={<Route />} title="GPS tracks" href="/dontdiefishing/tracks">
-    Review foreground/background permissions, offline retry, replay, and GPX export.
+    Record a trip, replay it and export it.
   </Card>
 
-  <Card icon={<CalendarClock />} title="Fishable Days" href="/dontdiefishing/fishable-days">
-    Compare the vessel-specific web forecast calendar.
+  <Card icon={<BookOpen />} title="Logbook" href="/dontdiefishing/logbook">
+    Write down your catches and look back at them.
+  </Card>
+
+  <Card icon={<Rocket />} title="Getting started" href="/dontdiefishing/getting-started">
+    Create an account, add your boat and plan a trip.
   </Card>
 </Cards>

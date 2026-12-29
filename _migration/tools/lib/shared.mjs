@@ -29,6 +29,7 @@ export async function importFromSite(packageName, subpath = 'index.js') {
 // example, its Apple is fruit, not the company logo).
 const GENERIC_LUCIDE_ICONS = {
   anchor: 'Anchor',
+  bell: 'Bell',
   book: 'Book',
   'book-open': 'BookOpen',
   'circle-help': 'CircleQuestionMark',

@@ -1,73 +1,81 @@
 ---
 title: "Logbook"
-description: "Record catches and trip details, review the conditions saved with an entry, and manage Pro photo galleries."
+description: "Write down your catches, confirm the entries we start from your trips, and see which sites, tides and conditions worked."
 ---
 
-Use the web **Logbook** to record a fishing trip, catches, and optional trip
-context. Historical conditions attached to an entry describe that saved trip;
-they are not today's conditions or a current safety score.
+The logbook keeps what you caught, where and when. It is on the web under
+**Logbook**, and in its own tab in the [phone app](/dontdiefishing/mobile-app).
+The conditions on an entry are from that day, not from today.
 
-## Record a trip
+## Add a catch
 
-Choose a date (today or earlier) and add one or more catch lines:
+Press **Add a catch**. In an empty logbook the button says **Add your first
+catch**.
 
-| Field | Entry |
+1. Choose the date, today or earlier, and the launch site if it is listed.
+2. Press **Add a species** and fill in the line. **Add another species** adds the
+   next one.
+3. Add what else you want to keep: boat, bait or lure (up to 120 characters),
+   notes (up to 2,000 characters) and **Time out**.
+4. Press **Save entry**.
+
+| Field | What to enter |
 | --- | --- |
-| Species | Select a listed species or **Other**. |
-| Count | A non-negative whole number when a catch line is used. |
-| Size | Optional measurement in inches. |
-| Weight | Optional measurement in pounds. |
+| **Species** | Choose from the list, or **Other**. |
+| **How many** | A whole number. Needed on every line. |
+| **Length** | In inches, optional. |
+| **Weight** | In pounds, optional. |
 
-Use **+ Add species** for another line. Leave catch lines empty to record a
-skunked trip. A line with a species but no count must be completed before it can
-be saved.
+Caught nothing? Save the entry without a species line.
 
-Optional trip fields include notes (up to 2,000 characters), bait/lure (up to
-120 characters), vessel, duration, gas consumed, engine hours, and passengers.
-These are personal logbook data, not a gear recommendation or shared equipment
-catalog.
+## Trips to confirm
 
-## Entry sections and summaries
+After the date of a planned trip, we start an entry for you. On the web you find
+it under **Trips to confirm**. Press **Add details** to write down what you caught,
+then **Confirm** to keep it, or **Dismiss**. In the app these are under **Drafts**,
+with **Confirm Draft Entry**.
 
-**Entry sections** controls which fields are shown on entries and forms:
-catch details; weather and conditions attached from the trip; distance from a
-linked track; duration; vessel; gas; engine hours; passengers; and photos (Pro).
-Turning a section off hides it without clearing its saved value.
+Confirming also keeps a [GPS track](/dontdiefishing/tracks) of that trip, which we
+otherwise delete after 30 days.
 
-The logbook summarizes total fish and species, number of entries and drafts,
-largest recorded size, leading launch site, and tide window when relevant
-history is available. Catches by risk band, best tide phase, top species, and
-historical insights are based on recorded entries. A catch without enough
-snapshot data remains unknown rather than receiving a new score.
+## Choose what your entries show
 
-## Edit entries and filters
+Open **Choose what your entries show** at the bottom of the web page to turn parts
+of your entries and forms on or off. Gas, engine hours, passengers and photos are
+off until you turn them on. Turning a part off hides it. What you entered is kept.
 
-Use the species filter to show confirmed entries, a species, or drafts. Entries
-are sorted newest first. Edit a confirmed entry to update catch lines or trip
-fields; an entry with no catch lines can remain a skunked trip. The editor
-validates species/count and numeric measurements before saving.
+Weather, distance and time out fill in by themselves from your trips, where we have
+them. You can change the time out.
 
-Mobile draft-catch and confirmation code is present in the repository, but no
-public mobile store build has reached users. Do not assume that draft catches
-are available in a released mobile app.
+## Find and change entries
 
-## Tracks and photos
+Entries are listed newest first. **Show** limits the list to one species or to
+**Trips to confirm**. It appears once there is something to choose from. **Show
+older entries** loads more of a long logbook. Press **Edit** or **Delete** on an
+entry. An entry with a track has **See the track**.
 
-A track-linked entry can link back to its GPS replay. Track duration can be
-shown automatically until you explicitly edit it. See [GPS tracks](/dontdiefishing/tracks).
+## What your logbook tells you
 
-Photo galleries are a Pro feature. Enable **Photos** in Entry sections, then
-add up to 10 images per entry (each 10 MB or smaller). If a photo or gallery
-fails to load, the entry remains and the UI reports an error so you can retry.
+**What you catch, and when** counts your fish by species, by tide and by the risk
+that day. The risk is worked out from the wind, waves and weather stored with the
+entry, without marine warnings. If a launch site, wind or wave reading is missing,
+there is no risk for that entry.
+
+**Patterns over time** is part of Pro. It shows species by month, your best sites,
+and the wind and waves you catch best in.
+
+## Photos
+
+Adding and viewing photos is part of Pro. On the web, turn on **Photos** under
+**Choose what your entries show**, then press **Add a photo** on an entry. In the
+app, open an entry and use **Camera** or **Photos**. An entry holds up to 10
+photos of up to 10 MB each.
 
 <Cards>
   <Card title="GPS tracks" icon="route" href="/dontdiefishing/tracks">
-    Record a mobile GPS session and replay or export it on the web.
+    Record a trip with the phone app and replay it on the web.
   </Card>
   <Card title="Account & billing" icon="credit-card" href="/dontdiefishing/account-billing">
-    Manage your profile, vessel records, and Pro subscription.
-  </Card>
-  <Card title="Safety & conditions" icon="shield-check" href="/dontdiefishing/safety-conditions">
-    Understand the conditions attached to logbook entries.
+    See what Pro includes.
   </Card>
 </Cards>

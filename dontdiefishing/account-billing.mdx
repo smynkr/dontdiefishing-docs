@@ -1,143 +1,161 @@
 ---
 title: "Account & billing"
-description: "Manage DontDieFishing sign-in, vessel profiles, NFC tags, Pro access, billing, account details, and vessel records."
+description: "Sign in, manage your boats and their limits, set up NFC tags, compare Free and Pro, and delete your account."
 ---
 
-Use **Settings** in the authenticated web app to manage your account, vessel
-profiles, NFC tags, alert preferences, and subscription. The available sign-in providers
-and the terms shown at checkout are the source of truth for your session and
-purchase.
+Most of this is on the website under **Settings**.
 
-## Sign in and profile
+## Sign in
 
-Create an account with email and password or sign in with a provider offered on
-the page. Google sign-in is available; Apple is shown only when the provider is
-configured as available. Email confirmation may be required after registration.
-Protected app pages return unauthenticated visitors to Sign in and preserve the
-requested path for after authentication.
+Press **Start free** to create an account with Google, or with your email and a
+password of at least 8 characters. Apple is offered when it is available. If you
+use email, we may ask you to confirm it first. If you forget your password, use
+**Forgot your password?** on the sign-in page.
 
-Settings shows your email as read-only and lets you edit or clear your display
-name. A failed save displays an error; sign in again if the session has expired.
+You can change or clear your display name in Settings. Other people see it on the
+reports you post. Your email address cannot be changed there.
 
-## Vessel profiles and records
+## Your boats
 
-A vessel profile identifies the craft used for scoring and trip planning. Choose
-**Power**, **Sail**, **Kayak**, or **Paddle**, set its **Cautious**,
-**Moderate**, or **Experienced** scoring profile, and optionally set its length
-and custom thresholds or weights. You can add, edit, set a default, or remove a
-profile; change the default before deleting the current default vessel.
+Every verdict is for one boat and its limits. Under **Your boats**, press **Add a
+boat**:
 
-The web vessel collection also includes personal vessel records: one vessel
-photo (up to 10 MB), notes, maintenance entries (service, repair, inspection,
-upgrade, or other), and uploaded documents up to 20 MB in supported PDF, Office,
-and image formats. These are vessel records, not a shared fishing-tackle or
-recommended-gear catalog.
+- **Boat type**: Powerboat, Sailboat, Kayak or Paddleboard. It sets the default
+  limits.
+- **Length**: Coast Guard bar restrictions go by length. Without one, we treat
+  every restriction as covering your boat.
+- **Scoring style**: Cautious, Moderate or Experienced. It sets how much each
+  reading counts. It does not change your limits.
+- **Your own limits**: wind, gusts, waves, visibility, current and water
+  temperature. A reading at or past a limit makes the verdict CAUTION or worse.
+- **Minimum wave period**: off until you set it.
 
-## NFC tags and Guest Mayday Cards
+Choose the boat you want verdicts for at the top of the app. Alerts for saved
+sites use your default boat.
 
-In Settings, **NFC Tags and Guest Mayday Cards** lets you register a tag for your
-trailer winch post or your helm. Create a vessel profile first. A tag can also
-store a home harbor, hull and top color, propulsion, the usual number of people
-onboard (1 to 50), and where your safety gear is stowed.
+To delete your default boat, make another one the default first. A boat with
+active trip plans cannot be deleted until you cancel those trips. Deleting a boat
+also ends its NFC tags for good.
 
-Settings creates the links; it does not write them onto a physical tag. Each kind
-of tag needs a different link:
+**Photo, maintenance and documents** keeps records for each boat: one photo (up to
+10 MB), notes, maintenance, and up to 20 documents of up to 20 MB each.
 
-- **Winch tag:** write the link from **COPY /T/ URL**.
-- **Helm tag:** turn on the Mayday card, then write the link from **COPY MAYDAY
-  LINK**. A helm tag that holds the public link does not open the Mayday card.
+## Alerts
+
+**Alerts on this device** turns all alerts on or off for the device you are using.
+**Alerts for saved sites** sets which changes at those sites you hear about. Trip
+alerts do not depend on it. See [Alerts](/dontdiefishing/alerts).
+
+## NFC tags and Mayday cards
+
+Hold a phone to an NFC tag and a page opens. Put one on your trailer's winch post,
+or at the helm so your crew can open a Mayday card. You set them up in Settings
+under **NFC tags and Mayday cards**. Add a boat first, and use waterproof tags made
+for metal.
+
+Settings makes the links. It does not write them to the tag. Use an app that
+writes NFC tags, and write the right link:
+
+- **Winch post tag:** use **Copy public page link**.
+- **Helm tag:** press **Turn on Mayday card**, then **Copy Mayday card link**. A
+  helm tag with the public link does not open the Mayday card.
 
 Tap each tag to test it before you rely on it.
 
-**The public tag link** opens a general safety page for anyone who taps the tag.
-If your home harbor is one of our listed launch sites, the page names it and
-links to its conditions. It shows no owner, vessel, or trip details.
+**The public page** is for anyone who taps the tag. If the home harbor you chose is
+one of our launch sites, the page names it and links to the conditions there. It
+shows nothing else about you, your boat or a trip.
 
-**The Guest Mayday Card** is a separate private link for people boarding your
-boat. For a tag you register yourself, it is off until you choose **ENABLE MAYDAY
-CARD**. The helm tag in an Annual Pro kit has it on from the moment you claim.
-
-The card shows a script to read on VHF Channel 16, filled in with your vessel's
-name, type, length, and description. It adds the position of the phone that opens
-it, if that phone shares its location. Your safety gear note appears with the
-script.
+**The Mayday card** is a private link for people aboard your boat. It shows the
+words to read on VHF channel 16, filled in with your boat's name, type, length and
+description, the position of the phone that opens it, if it shares its location,
+and where your safety gear is.
 
 <Warning>
-  The number of people onboard starts at the usual number you saved, or blank if
-  you saved none. Before reading the script, whoever uses the card must correct
-  **Persons Onboard** to the actual count and choose the **Nature of Emergency**.
+  The number of people starts at the number you saved, or blank. Before reading
+  the words aloud, whoever uses the card must answer **What is the emergency?** and
+  **How many people are aboard?** The card does not call anyone. Someone has to
+  read it over the radio.
 </Warning>
 
-- The card does not send a distress call or alert anyone. Someone must read it
-  over the radio.
-- The link, including a tap on the helm tag, needs a connection to open. Offshore
-  without signal it will not load. Before you leave, have crew open the card, set
-  the number of people onboard, and choose **Download Offline Card**.
-- A downloaded card has no position and does not update. Read your position from
-  the chartplotter or a phone GPS app, and state the current number of people and
-  the emergency.
-- Anyone with the link can open the card without signing in. They see your vessel
-  details, your safety gear note, and your home harbor if it is a listed launch
-  site. Share it only with people boarding.
-- **ROTATE** replaces the link and **REVOKE** turns it off. The old link, and any
-  tag encoded with it, stops working.
-- Deleting the tag, or the vessel it belongs to, permanently ends both of its
-  links. This includes tags from a mailed kit. A card someone already downloaded
-  or printed is not removed.
+- The link needs a connection, also when you tap the helm tag. Before you leave,
+  have your crew open the card, enter the number of people, and press **Save this
+  card for offline use** or **Print this card**.
+- A saved or printed card has no position and does not update. Read your position
+  from the chartplotter or a phone, and say how many people are aboard now.
+- Anyone with the link can open the card without an account. Share it only with
+  people boarding.
+- **Make a new link** replaces the link, and **Turn off Mayday card** ends it. The
+  old link stops working, and so does any tag that holds it.
+- Deleting the tag or its boat ends both links for good. A card someone saved or
+  printed stays with them.
 
-### Tag kit with Annual Pro
+### Free NFC kit with Annual Pro
 
-Annual Pro members with a US shipping address can claim one free kit, a winch tag
-and a helm tag, for each billing year. Choose the vessel it is for, and both tags
-are added to your NFC tags when you claim.
+With yearly billing you can ask for one free kit per billing year, mailed to a US
+address: a winch post tag and a helm tag. Choose the boat, enter the address and
+press **Get my free NFC kit**. There is no shipping date yet.
 
-- Edit the helm tag to add your vessel's color, propulsion, usual number of
-  people, and safety gear locations. These start blank.
-- Do not rotate or revoke the helm tag's Mayday link unless you can rewrite the
-  tag, because the mailed tag will stop working.
-- Settings shows that your claim was received. Kit fulfillment is still rolling
-  out, so a claim does not mean the kit has shipped, and the status may not change
-  when it does.
+- Both tags appear in your tag list when you ask, and the Mayday card of the helm
+  tag is on. Edit it to add your boat's color, engine, usual number of people and
+  safety gear.
+- If you delete a tag, make a new Mayday card link for the helm tag, or turn its
+  card off, the mailed tag stops working.
+- Settings shows where your kit is: requested, tags programmed, shipped or
+  cancelled.
 
 ## Free and Pro
 
-Free includes core account, launch-site, condition, and trip-planning screens.
-Pro adds the full seven-day Fishable Days response, week-ahead comparisons across
-resolved sites, and the next-GO-day summary. The source currently lists these
-billing options:
+Free includes verdicts for your launch sites, trips with alerts and check-ins, the
+logbook, and fishable days for today. Pro adds:
 
-| Interval | Displayed price |
+- seven days at your saved sites side by side, today included;
+- your next good day, found for you;
+- an alert when a good day shows up this week;
+- photos in your logbook;
+- catch patterns by wind, waves, month and site; and
+- with yearly billing, the free NFC kit.
+
+| Billing | Price |
 | --- | --- |
-| Monthly | $4.99/mo |
-| Yearly | $39.99/yr ($3.33/mo equivalent; about 33% savings) |
+| Monthly | $4.99 a month |
+| Yearly | $39.99 a year, equal to $3.33 a month (33% less than monthly) |
 
-Prices, taxes, promotions, and availability can change; the checkout page is the
-current offer. Mobile source currently has no in-app subscription purchase.
+The checkout page has the final price. See
+[Fishable Days](/dontdiefishing/fishable-days) for what a good day means.
 
-## Checkout, renewal, and cancellation
+## Pay, change or cancel
 
-From web Settings, choose the monthly or yearly option to start Stripe Checkout.
-An active Pro account cannot start another Pro checkout; use **Billing Portal**
-to manage billing. The portal may expose invoices and the cancellation or
-renewal controls available for your subscription. If the portal cannot be
-opened, Settings shows an error so you can retry. A current checkout display is
-not a promise of future price or availability.
+In Settings, under **Your plan**, choose yearly or monthly to go to the Stripe
+checkout. You cannot buy Pro in the phone app.
 
-## Request account deletion
+Once you have Pro, press **Billing and invoices** to see your invoices and manage
+or cancel your plan. If you cancel, Settings shows the day Pro ends.
 
-Settings explains that deleting an account removes trips, tracks, and logbook
-entries and ends float-plan links. The **DELETE ACCOUNT** action opens the
-product Contact path; Settings does not delete the account inline. Use that
-contact path to request deletion.
+## Usage statistics
+
+**Analytics and advertising** in Settings is the same choice as the cookie
+question on your first visit. You can change it at any time.
+
+## Delete your account
+
+**Delete account** in Settings opens a page that explains how. Email
+[privacy@dontdiefishing.com](mailto:privacy@dontdiefishing.com) from the address on
+your account and ask us to delete it. We may reply to confirm first.
+
+This deletes your boats, saved sites, trips, tracks, logbook and photos, pins, NFC
+tags and alert settings. Float plan links stop working. Stripe keeps billing
+records under its own rules. Export any track or trip list you want to keep before
+you ask.
 
 <Cards>
   <Card title="Logbook" icon="book-open" href="/dontdiefishing/logbook">
-    Record catches, trip details, conditions, and photos.
+    Write down your catches and look back at them.
   </Card>
   <Card title="GPS tracks" icon="route" href="/dontdiefishing/tracks">
-    Record a mobile GPS session and review it on the web.
+    Record a trip with the phone app and replay it on the web.
   </Card>
   <Card title="FAQ & troubleshooting" icon="circle-help" href="/dontdiefishing/faq">
-    Fix sign-in, data, network, location-permission, and alert issues.
+    Get answers about verdicts, alerts, trips and your account.
   </Card>
 </Cards>

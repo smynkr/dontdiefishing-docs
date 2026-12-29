@@ -1,64 +1,108 @@
 ---
 title: Alerts
-description: Configure saved-site alert sensitivity and understand browser push,
-  native-push release limits, and trip-monitor notifications.
+description: Turn on alerts, choose which changes at your saved sites you hear
+  about, and see what trip alerts do and do not tell you.
 ---
 
-Alerts are prompts to reopen the app and reassess a saved launch site or trip.
-They are not a guarantee that conditions are safe, that a notification will
-reach you, or that anyone is monitoring your trip.
+Alerts tell you when the verdict changes for a saved launch site or a planned
+trip. They come as notifications from your browser.
 
 <Callout type="warn">
-  Recheck current conditions, official weather and marine warnings, applicable
-  rules and closures, and your vessel limits before departure. An alert is a
-  snapshot and does not replace an official source or an on-site assessment.
+  An alert can arrive late or not at all, and no alert does not mean that nothing
+  changed. Check the conditions and the official marine warnings yourself before
+  you leave.
 </Callout>
 
-## Saved-site alert sensitivity
+## Turn on alerts
 
-Saved-site alerts compare current and (when available for the account's tier)
-forward-day observations against the previous observation for the same saved
-site and default vessel. Choose the account-level **ALERT SENSITIVITY** option
-in Settings:
+1. On an iPhone or iPad, first tap **Share**, then **Add to Home Screen**, and
+   open the site from there.
+2. Open **Settings** and find **Alerts on this device**.
+3. Press **Turn on**, and allow notifications when your browser asks.
 
-| Preference      | Changes that can generate an event                               |
-| --------------- | ---------------------------------------------------------------- |
-| **Minimal**     | A direct **GO ↔ NO-GO** transition.                              |
-| **Standard**    | Any status transition, including changes to or from **CAUTION**. |
-| **All changes** | Any status transition, or a score change of at least 5 points.   |
+Do this on each device you want alerts on. If the page says your browser blocks
+alerts, allow notifications for dontdiefishing.com in the browser's site settings
+and reload.
 
-The option changes which observations qualify; it does not turn device
-notifications on. Unavailable observations are not treated as **NO-GO** alerts,
-and unchanged readings do not create continuous updates.
+This one switch covers saved-site alerts, trip alerts and check-in reminders.
 
-## Delivery and permissions
+The phone app has a switch of its own: **Device Notifications** in its Settings.
+See [Mobile app](/dontdiefishing/mobile-app#settings).
 
-The web app uses browser Web Push for saved-site and monitored-trip notifications.
-Sign in and allow notifications for DontDieFishing in the browser over HTTPS. If
-permission is blocked or an old subscription has expired, correct the browser's
-site permission and retry; you can also reopen the site to recheck the current
-data instead of relying on an alert.
+## Alerts for saved sites
 
-Expo/native push registration and server delivery code exists, and mobile
-Settings has a separate device-notification control. However, the source release
-record says there is no public App Store or Google Play build and no completed
-real-device delivery verification. Do not rely on native push as a released or
-verified service.
+The app checks your saved sites about every 30 minutes against the limits of your
+default boat, for up to 12 sites. Free covers today. Pro also covers the six days
+after it.
 
-Saved-site condition alerts are push events, not email or SMS. The trip
-check-in escalation is separate: after a configured return time plus its
-two-hour grace period, the monitor can send an owner-facing push and attempt an
-email to the shore contact; contact-email delivery is environment-gated. See
+In Settings, under **Alerts for saved sites**, choose what you want to hear, then
+press **Save alert level**:
+
+| Level           | You get an alert when                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------- |
+| **Minimal**     | A site goes from GO to NO-GO or back, also with CAUTION in between. This is the level you start with. |
+| **Moderate**    | The verdict changes between GO, CAUTION and NO-GO.                                                    |
+| **All changes** | The verdict changes, or the risk moves by 5 points or more between two checks.                        |
+
+For a day ahead, "looks good" counts as GO.
+
+<Callout type="warn">
+  With **Minimal**, a day that goes from GO to CAUTION sends nothing. You hear of it
+  only if it then becomes NO-GO. Choose **Moderate** to hear about each step.
+</Callout>
+
+The first check of a site or day sends nothing, because there is nothing to
+compare it with. The same goes for the first check after you change your boat or
+its limits, and when a forecast day becomes today. If a site cannot be checked,
+you get no alert about it. While marine warnings or the wind cannot be read, a day
+that was NO-GO stays NO-GO.
+
+### What the alert leaves out
+
+A good day ahead "looks good", never GO. The alert says what the verdict did not
+include:
+
+- **"It leaves out marine warnings."** This is true of every day ahead.
+- **"It leaves out waves and marine warnings."** There is no wave forecast for
+  that day.
+- **"There is no wave reading."** Today's waves are not known.
+- **"The waves are a forecast, not a reading."** The buoy has no current reading
+  today.
+
+It also says when your wave period or water temperature limit was not checked, or
+**"Limit checks not confirmed"** when there was no wind reading. A NO-GO alert does
+not say what is missing about waves or warnings.
+
+## Trip alerts
+
+Trip alerts do not follow the level above. Save a trip, and the app checks it
+about every 30 minutes, today and tomorrow only, for the hours of the trip.
+
+1. **A brief comes first.** It goes out from 5 PM the evening before, in the
+   launch site's time. If there is no verdict by then, the app waits until 9 PM
+   and sends the brief without one. A trip planned for the same day gets it at the
+   next check.
+2. **Worse news goes out at once.**
+3. **Better news waits** until two checks in a row agree.
+
+A trip alert gives the new verdict, the one before it, the hours it is about, the
+readings behind it and the time of the check. If the only thing that changed is
+that marine warnings or the wind could not be read, you get no alert. The trip then
+shows CAUTION, or stays NO-GO if it was NO-GO before.
+
+Checks stop once you check in. For how a trip is judged, see
 [Trip plans and safety](/dontdiefishing/trips-and-safety).
 
-## Monitored trips
+## Check-in reminders
 
-Active trip plans are checked by a server monitor scheduled every 30 minutes.
-A status transition can create Web Push and native-push deliveries when eligible
-subscriptions exist. The monitor can also attempt a pre-trip brief. Delivery
-acceptance does not prove that you saw the alert or that conditions remain
-unchanged. Open the plan, refresh, and verify current official sources.
+If you set up a check-in, you get a reminder soon after your return time. About two
+hours later, if you have not checked in, you get another alert and the app tries to
+email your shore contacts. That email is the only message on this page that goes to anyone
+but you. See [Trip plans and safety](/dontdiefishing/trips-and-safety).
 
-See [Safety & conditions](/dontdiefishing/safety-conditions),
-[Trip plans and safety](/dontdiefishing/trips-and-safety), and
-[Account & billing](/dontdiefishing/account-billing).
+## No alerts?
+
+- Look at **Alerts on this device** in Settings. It must say "On", on this device.
+- Check that notifications for your browser are allowed on the phone or computer.
+- Check your alert level. **Minimal** is quiet.
+- A trip later than tomorrow sends nothing yet.

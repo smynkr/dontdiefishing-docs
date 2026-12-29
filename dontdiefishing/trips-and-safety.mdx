@@ -1,84 +1,141 @@
 ---
 title: "Trip plans and safety"
-description: "Create and monitor launch-site trip plans, share a private-by-link float plan, and configure a return check-in."
+description: "Plan a trip, get a verdict for its own hours, share a float plan, and set up a check-in that emails someone if you are late."
 ---
 
-A trip plan combines a launch site, vessel profile, planned date, and optional
-departure time. It gives you a place to recheck readiness and share trip details;
-it does not certify that the trip is safe or that someone will monitor you.
+A trip plan is a launch site, a date and a boat, with a launch time if you have
+one. We check the hours of your trip from the day before and tell you when the
+verdict changes. You can also share the plan and set up a check-in for your
+return.
 
 <Warning>
-  Conditions change and forecasts are probabilistic. Before departure, verify
-  current official weather and marine warnings, local closures and rules, and
-  conditions at the launch site. A float plan is not a distress service.
+  A trip plan does not make a trip safe, and nobody here is watching you on the
+  water. Before you leave, check the official forecast and marine warnings, local
+  closures, and the water itself. In an emergency call the Coast Guard on VHF
+  channel 16, or 911.
 </Warning>
 
-## Create or edit a plan
+## Plan a trip
 
-1. Open **Plan a Trip**.
-2. Choose a launch site. The form uses saved sites when available and can fall
-   back to curated launch sites.
-3. Choose a vessel profile. Its type, scoring profile, and custom thresholds
-   affect the readiness view.
-4. Select a date and optional launch time.
-5. Review the preview and create the plan.
+1. Open **Trips** and press **Plan a trip**. The button is also on each launch
+   site.
+2. Choose a launch site. If you have saved sites, the list shows those. For
+   another site, open it under **Launch sites** and press **Plan a trip** there.
+3. Choose a date, up to two years ahead. Seven day buttons show the strongest
+   wind, and the highest waves where there is a wave forecast, against your
+   boat's limits.
+4. Add a launch time if you know it. The verdict is about your hours, so a time
+   makes it more useful.
+5. Choose the boat you are taking. Its limits decide the verdict.
+6. Press **Save the trip**.
 
-The form loads current conditions and an available forecast for the selected
-site. The date follows that site's local calendar. You can edit an upcoming
-plan; expired plans are not editable from the active-plan flow.
+Next to the form you see the forecast for the chosen day, sunrise and sunset, and
+the major feeding times. That is a forecast, not a verdict, and it has no marine
+warnings in it. **At the launch site right now** is about this moment only.
 
-## Review readiness
+A day more than a week ahead has no forecast yet. For some launch sites you see
+how often past days around that date stayed inside your boat's limits.
 
-The plan view shows a seven-day date panel when forecast rows are available. A
-missing forecast stays unavailable; it does not borrow today's score. The
-readiness preview can show a score/status, current signal readouts, a launch-time
-strip, a typical on-water window, and solunar marks when those inputs exist.
-These are planning details, not a guarantee that forecast data exists for every
-future day.
+To change a coming trip, press **Edit** on its card. **Cancel trip** deletes the
+trip and its check-in.
 
-Threshold bars visualize selected-vessel limits; they are not another safety
-score. Choose a profile that matches the actual craft and your experience.
-Recheck the current snapshot as departure approaches.
+## The verdict for your trip
 
-## Monitor plans
+Each coming trip shows two readings:
 
-The trip list shows planned details, latest score when available, condition age,
-and a **LAST CHECK / NEXT** summary. The server monitor runs every 30 minutes.
-A status transition can create a Web Push or native-push delivery when a
-subscription exists. Native delivery is not verified for a public store release.
-The monitor may also send a pre-trip brief. Delivery acceptance does not prove
-you saw a message or that conditions remain unchanged. This status-monitoring
-path does not email the shore contact.
+- **For your trip** is the verdict for the trip's own hours.
+- **Right now** is the water at this moment.
 
-The list can export a CSV with date, time, site, vessel, stored status, and last
-score. Past plans are separated from upcoming plans.
+| You see | Meaning |
+| --- | --- |
+| **Not yet** | Checks start the day before. Until then you see the forecast for that day, once there is one. |
+| **GO**, **CAUTION** or **NO-GO** | The latest verdict for your hours, with its age. |
+| **Unknown** | The last check is more than 90 minutes old. It says what the verdict was and when. Do not go by it. |
+
+We check today's and tomorrow's trips every 30 minutes. The verdict uses the
+wind, weather and wave forecast for your hours, and the marine warnings in force
+during them. Where there is no wave forecast, the latest wave reading stands in
+and the alert says "now". From two hours before you leave, current conditions
+count too, and the worse of the two is your verdict. A Coast Guard bar
+restriction in force now rules out GO, even one for boats shorter than yours.
+
+**Which hours count.** From your launch time to the return time in your check-in,
+up to 24 hours. Without a check-in we count 8 hours. Without a launch time we
+count 6 AM to 6 PM, or to your check-in's return time.
+
+After you check in, we stop checking that trip. See
+[How scoring works](/dontdiefishing/how-scoring-works) for what makes a verdict.
+
+## Alerts about your trip
+
+- **The evening before**, from 5 PM at the launch site, you get one message with
+  the verdict for your hours. If there is no forecast yet, it can come from 9 PM
+  without a verdict. If you plan a trip for the same day, it comes with the next
+  check.
+- **If the verdict gets worse** after that, you get an alert at once.
+- **If it gets better**, we wait for a second check that agrees.
+
+Tap an alert to open the trip. Alerts are per device: turn them on in **Settings**
+under **Alerts on this device**. **Trips** says so when they are off. An alert can
+arrive late or not at all, so look at the trip again before you leave. See
+[Alerts](/dontdiefishing/alerts).
 
 ## Share a float plan
 
-From an active trip, use **SHARE** to create a `/float-plan/[token]` link, then
-send it only to the people who should know your plan. Anyone with the link can
-see the shared launch site, vessel, planned departure, latest available
-conditions check, score, and plan status without signing in. Revoke sharing when
-it is no longer needed; revocation invalidates the link.
+1. On a coming trip, press **Share float plan**, then **Make a link**.
+2. Press **Share** or **Copy link**, and send it to someone on shore.
+3. To end it, press **Stop sharing**. The link stops working. Until you do, it
+   keeps working, also after the trip.
 
-Treat the URL as a capability: do not post it publicly. The page is informational
-and does not confirm that a shore contact is watching. A shared trip may include
-a launch site that is otherwise private to your account.
+Anyone with the link can open it without an account, so do not post it in public.
+It shows the launch site, even one that is private to you, the boat's name and
+type, the planned departure, the last conditions check, and what to do if you are
+late. While your check-in is on, it also shows the rescue phone number you
+entered.
 
-## Configure a return check-in
+The page does not show when you expect to be back. Tell your contact that
+yourself, along with where you plan to fish and how many people are aboard.
 
-On an active trip, set **TRIP CHECK-IN** to **ENABLED**, enter a shore contact
-email and an **EXPECTED BACK BY** time, then save. When you return, choose
-**I'M BACK — CHECK IN**. This is an acknowledgement workflow, not an emergency
-response service.
+## Set up a check-in
 
-If an active check-in remains unacknowledged past the return time plus a
-two-hour grace period, the monitor can mark it overdue, send a push to the trip
-owner, and attempt an email to the shore contact. Contact-email delivery is
-environment-gated; do not assume it will arrive. If an escalation has already
-happened, check in and call the contact directly. Disabling the check-in clears
-the contact and return time; configure it again for another trip.
+A check-in emails people on shore if you do not say you are back.
 
-See [Alerts](/dontdiefishing/alerts) for notification sensitivity and delivery
-limits, and [Safety & conditions](/dontdiefishing/safety-conditions) for data
-sources and score limitations.
+1. On a coming trip, press **Set up a check-in**.
+2. Fill in **Expected back by** and **Shore contact's email**. **Add another
+   contact** takes you to three in all.
+3. Add the **Rescue authority's phone** if you know it, such as your Coast Guard
+   sector or the sheriff's marine unit. Your contacts see it.
+4. Press **Save check-in**.
+
+When you are back, press **I'm back, check in**. In the phone app the button is
+**I'm Safe**. Checking in needs a connection, so choose a return time that leaves
+room for a slow ride home or a ramp without signal.
+
+| When | What happens |
+| --- | --- |
+| At the first check after your return time | You get a reminder, if alerts are on. Your contacts hear nothing yet. |
+| At the first check 2 hours after it | Every contact is emailed that you are overdue. You get an alert too, if alerts are on. |
+| You check in after that | Each contact we reached gets an all-clear email. |
+
+The overdue email gives the launch site, the planned departure, the return time,
+your boat, the last position that reached us, if there is one, and the float plan
+link if you shared it. If one address fails, we keep trying it for 24 hours, and
+the trip shows which contacts we could not reach.
+
+<Warning>
+  An email can fail or sit unread. Tell your contact in person when to worry and
+  whom to call. If you were overdue, call them yourself as soon as you can. If
+  they reported you, tell the rescue authority you are back.
+</Warning>
+
+**Turn off check-in** removes the contacts, the phone number and the return time,
+and nobody is emailed. While you are overdue you have to check in first.
+
+## Past trips and export
+
+**Past trips** covers the last 60 days, plus older trips you still share.
+**Export** saves all your trips as a CSV file with date, time, site, boat, status
+and last score.
+
+See [Safety & conditions](/dontdiefishing/safety-conditions) for where the
+readings come from and what they leave out.
