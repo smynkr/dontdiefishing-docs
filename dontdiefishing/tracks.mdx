@@ -18,14 +18,23 @@ In the app, open **Trips**. Press **Record** on a coming trip, or **Record witho
 a trip**. Press **Stop GPS** when you are done. You need to be signed in, but you
 do not need a signal to start, record or stop.
 
-You must allow location while you use the app. On Android, the app first explains
-how it uses your location. It also asks for location all the time, which is
-optional:
+You must allow your **precise** location while you use the app. If location is off
+or only approximate, the app says why it cannot record, from iPhone test build 12
+and Android test build 13. On Android, the app first explains how it uses your
+location. It also asks for location all the time, which is optional:
 
 | Phone | Without location all the time |
 | --- | --- |
-| **iPhone** | Records only while the app is open. Choose **Always** to keep recording while the phone is locked or you use another app. Even then, an iPhone may pause while the boat sits still, so open the app and check when you get under way. |
-| **Android** | Keeps recording while the phone is locked, with a notification that stays on screen. |
+| **iPhone** | Records only while the app is open. Choose **Always** to keep recording while the phone is locked or you use another app. Before test build 12, an iPhone may still pause while the boat sits still, so open the app and check when you get under way. |
+| **Android** | Keeps recording while the phone is locked, with a notification that stays on screen. Not if you set the app's battery use to **Restricted**. |
+
+<Warning>
+  On Android, record with test build 13 or later. Older builds look for Wi-Fi and
+  cell towers instead of GPS, so away from the coast a track can stay empty.
+</Warning>
+
+Recording with GPS uses more battery than before. How much it takes on a full day
+is not measured yet, so bring a way to charge the phone.
 
 On Android, a permission question or the lock screen can cover the app just as
 recording starts. Android may then stop the recording when the phone locks. Open

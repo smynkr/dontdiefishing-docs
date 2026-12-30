@@ -92,6 +92,22 @@ cancel. That needs a GPS position and a connection. Without a trip or a shore
 contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
+From iPhone test build 12 and Android test build 13, the phone does not lock
+itself while the email is waiting. If you lock it or leave the app, the email goes
+out at once. If it cannot be sent then, the phone rings about 40 seconds later.
+The email gives the last position the phone had if GPS finds no better one in
+time. That one can be old or far off.
+
+Do not swipe the app away in the list of recent apps before the email is out. That
+ends the alert, and the email may never be sent. On Android, up to and including
+test build 13, the phone can stay silent too.
+
+<Warning>
+  In older builds the email does not leave a locked phone, and many iPhones lock
+  themselves after 30 seconds. Keep the app open and tap the screen now and then
+  until it says that the email went out.
+</Warning>
+
 ## What can silence an alarm
 
 Allow notifications when the app asks. If they are off, alarms cannot sound or
@@ -101,19 +117,32 @@ show on a locked phone.
 | --- | --- |
 | **iPhone, iOS 26 or later** | Set to sound on silent and in Do Not Disturb, if you allow alarms when asked. |
 | **Older iPhone** | Silent mode and Do Not Disturb can mute it. |
-| **Android** | Rings at your alarm volume until you answer it. Do Not Disturb can block it. |
+| **Android** | Rings at your alarm volume until you answer it, also on silent (on Android 16 from test build 13). Do Not Disturb can block it if you do not allow alarms. |
 
+- **Plug the phone in.** On battery, a phone with Android 12 to 14 that lies still
+  can stop GPS after a while. From test build 13, Anchor Watch then rings and says
+  that it lost GPS. Older builds say nothing.
+- Without a charger, Anchor Watch also rings at 20, 10 and 5% battery, from iPhone
+  test build 12 and Android test build 13. A phone with an empty battery cannot
+  ring.
 - On any iPhone, silent mode and Do Not Disturb can mute the man overboard alarm.
+- On Android, do not set the app's battery use to **Restricted**. Once the phone is
+  locked, GPS then stops and no alarm rings, even on a charger. From test build 13
+  the app warns you. Older builds say nothing.
 - On an iPhone, Anchor Watch works with the phone locked only if location is set
   to **Always**. Otherwise the app warns you first. If you press **Start Anyway**,
   keep the app open. It keeps the screen on.
+- On Android 16, use test build 13 or later. In older builds the alarms make no
+  sound there while the phone is on silent or vibrate.
 - If the phone shuts the app down during Anchor Watch, an alarm should sound about
   two minutes later.
+- If the phone restarts during Anchor Watch, it should ring as soon as it is up
+  again, on Android from test build 13. Start Anchor Watch again after that.
 - If your sign-in ends during Anchor Watch, for example because you set a new
   password, it stays on until you stop it. That takes iPhone test build 12 or
   Android test build 13. Older builds stop it without a sound.
 
-Keep someone on watch, and keep the phone charged with the volume up.
+Keep someone on watch, and keep the volume up.
 
 ## Settings
 
