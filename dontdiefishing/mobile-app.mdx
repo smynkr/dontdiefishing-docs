@@ -88,7 +88,7 @@ Guard on VHF before you cross.
 
 **MAN OVERBOARD** shows the words to say on VHF channel 16 and marks the spot. If
 your trip has a shore contact, it emails them after 35 seconds, unless you
-cancel. That needs a GPS position and a connection. Without a trip or a shore
+cancel. That needs a position and a connection. Without a trip or a shore
 contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
@@ -97,6 +97,12 @@ itself while the email is waiting. If you lock it or leave the app, the email go
 out at once. If it cannot be sent then, the phone rings about 40 seconds later.
 The email gives the last position the phone had if GPS finds no better one in
 time. That one can be old or far off.
+
+From iPhone test build 12 and Android test build 14, the phone also says how
+exact each position is, by its own estimate, and the email passes that on below
+each position. Without GPS, a phone guesses from cell towers and can miss by a
+mile. The email then calls that position a rough guess and says how far off it
+may be, and the words for the radio call it an approximate position.
 
 Do not swipe the app away in the list of recent apps before the email is out. That
 ends the alert, and the email may never be sent. On Android, up to and including
