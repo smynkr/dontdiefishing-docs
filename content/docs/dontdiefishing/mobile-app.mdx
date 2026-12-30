@@ -95,20 +95,37 @@ cancel. That needs a GPS position and a connection. Without a trip or a shore
 contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
-From iPhone test build 12 and Android test build 13, the phone does not lock
-itself while the email is waiting. If you lock it or leave the app, the email goes
-out at once. If it cannot be sent then, the phone rings about 40 seconds later.
-The email gives the last position the phone had if GPS finds no better one in
-time. That one can be old or far off.
+From iPhone test build 12 and Android test build 14, the alert no longer depends
+on your phone. With a signal, the server gets it within seconds of the start and
+emails your shore contact by itself when the 35 seconds are over, even if your
+phone is then locked, lost or out of battery. Keep the app open until it says
+that the server has the alert. The phone does not lock itself while the email is
+waiting. The email gives the last position the phone had if GPS finds no better
+one in time. That one can be old or far off.
 
-Do not swipe the app away in the list of recent apps before the email is out. That
-ends the alert, and the email may never be sent. On Android, up to and including
-test build 13, the phone can stay silent too.
+Closing the app does not cancel an alert: open it again and press Cancel. A
+cancel counts when the server confirms it, so keep the app open until it says
+that the alert is cancelled. If the email was already out, ending the alert
+offers your contacts a second email that calls it off, and the app asks you to
+call them to make sure they saw it. Locking the phone no longer sends an alert
+that the server has, so you can unlock it in time and still cancel.
+
+If the app is closed while the server does not have the alert, or does not know
+of your cancel, the phone rings about half a minute later. In the other cases a
+quiet notice says what is happening. Open the app then: the alert is still
+there, and you can end it. If the server does not have the alert yet, you get at
+least 10 seconds to cancel before the phone sends the email.
+
+In older builds the phone sends the email itself. On Android test build 13,
+locking the phone or leaving the app sends the email at once. Swiping the app
+away before the email is out ends the alert, and the email may never be sent. On
+Android, up to and including test build 13, the phone can stay silent then.
 
 <Callout type="warn">
-  In older builds the email does not leave a locked phone, and many iPhones lock
-  themselves after 30 seconds. Keep the app open and tap the screen now and then
-  until it says that the email went out.
+  Before iPhone test build 12 and Android test build 13, the email does not
+  leave a locked phone, and many iPhones lock themselves after 30 seconds. Keep
+  the app open and tap the screen now and then until it says that the email went
+  out.
 </Callout>
 
 ## What can silence an alarm
@@ -159,9 +176,11 @@ set it.
 arrive. See [Alerts](/dontdiefishing/alerts).
 
 **Sign Out** signs out this phone. First it tells you if tracks have not uploaded
-yet, and what it stops, such as Anchor Watch. Before iPhone test build 12 and
-Android test build 13, it also signs out your other devices. Pro, billing, NFC
-tags and account deletion are on the website.
+yet, and what it stops, such as Anchor Watch. From iPhone test build 12 and
+Android test build 14, it also cancels an overboard alert that is on, and waits
+up to 8 seconds for the server to confirm. If no answer comes, it says so.
+Before iPhone test build 12 and Android test build 13, it also signs out your
+other devices. Pro, billing, NFC tags and account deletion are on the website.
 
 <Cards>
   <Card icon={<Route />} title="GPS tracks" href="/dontdiefishing/tracks">
