@@ -41,7 +41,9 @@ press **Update**.
 
 Each coming trip has these buttons:
 
-- **Record** and **Stop GPS**: see [GPS tracks](/dontdiefishing/tracks).
+- **Record** and **Stop GPS**: see [GPS tracks](/dontdiefishing/tracks). A
+  recording needs the precise location, and if it would stop when the phone
+  locks, the app says so before it starts.
 - **Check-In**: turn on **Enable overdue alert** and enter up to three emails and
   a return time. When you are back, press **I'm Safe**. It needs a connection.
 - **Float Plan**: share a link to your plan, or take it back with **Revoke Link**.
@@ -87,15 +89,26 @@ Guard on VHF before you cross.
 ### Overboard
 
 **MAN OVERBOARD** shows the words to say on VHF channel 16 and marks the spot. If
-your trip has a shore contact, it emails them after 35 seconds, unless you
-cancel. That needs a GPS position and a connection. Without a trip or a shore
-contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
-Call Mayday first.
+your trip has a shore contact, it emails them after 35 seconds, unless you cancel
+in the app. Locking the phone or leaving the app sends that email at once, and
+the screen stays on until it is out. If the email cannot go out, for example
+without a signal, the phone rings about 40 seconds later, even while it is
+locked. On an iPhone on silent it only vibrates. With notifications off, or on an
+Android phone that restricts the app's battery use, it cannot ring, and the app
+says so during the alert. That needs a GPS position and a connection. Without a
+trip or a shore contact, nobody on shore is emailed. The app cannot call 911 or
+the Coast Guard. Call Mayday first.
+
+Before iPhone test build 12 and Android test build 13, the email waits until the
+phone is unlocked. On those builds, keep the app open until it says the email
+went out.
 
 ## What can silence an alarm
 
 Allow notifications when the app asks. If they are off, alarms cannot sound or
-show on a locked phone.
+show on a locked phone. The same is true on an Android phone that restricts the
+app's battery use: once the phone locks, GPS ends and none of the app's alarms
+ring.
 
 | Phone | Anchor Watch alarm |
 | --- | --- |
@@ -105,8 +118,10 @@ show on a locked phone.
 
 - On any iPhone, silent mode and Do Not Disturb can mute the man overboard alarm.
 - On an iPhone, Anchor Watch works with the phone locked only if location is set
-  to **Always**. Otherwise the app warns you first. If you press **Start Anyway**,
-  keep the app open. It keeps the screen on.
+  to **Always**. On Android, it stops when the phone locks if battery use for the
+  app is set to Restricted. The app warns you first and names the setting to
+  change. If you press **Start Anyway**, keep the app open. It keeps the screen
+  on.
 - If the phone shuts the app down during Anchor Watch, an alarm should sound about
   two minutes later.
 - If your sign-in ends during Anchor Watch, for example because you set a new
