@@ -96,19 +96,24 @@ contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
 From iPhone test build 12 and Android test build 13, the phone does not lock
-itself while the email is waiting. If you lock it or leave the app, the email goes
-out at once. If it cannot be sent then, the phone rings about 40 seconds later.
-The email gives the last position the phone had if GPS finds no better one in
-time. That one can be old or far off.
+itself while the email is waiting. If you lock it or switch to another app, the
+email goes out at once. If it cannot be sent then, the phone rings about 40
+seconds later. The email says when each position was recorded, in the launch
+site's time zone and in UTC, and how long before the email that was. It gives the
+last position the phone had if GPS finds no better one in time. That one can be
+old or far off.
 
 Do not swipe the app away in the list of recent apps before the email is out. That
-ends the alert, and the email may never be sent. On Android, up to and including
-test build 13, the phone can stay silent too.
+ends the alert, and the email may never be sent. Open the app and start the alert
+again. From Android test build 14 and iPhone test build 12, the phone still rings
+about half a minute later, also if the app crashes. Up to and including Android
+test build 13, the phone can stay silent, and nobody is told.
 
 <Callout type="warn">
-  In older builds the email does not leave a locked phone, and many iPhones lock
-  themselves after 30 seconds. Keep the app open and tap the screen now and then
-  until it says that the email went out.
+  In older builds the app does not keep the screen on. The email does not leave a
+  locked phone, and the phone can lock itself first, many iPhones after 30
+  seconds. Keep the app open and tap the screen now and then until it says that
+  the email went out.
 </Callout>
 
 ## What can silence an alarm
