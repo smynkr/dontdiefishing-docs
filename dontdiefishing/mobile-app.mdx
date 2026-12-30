@@ -87,25 +87,36 @@ Guard on VHF before you cross.
 ### Overboard
 
 **MAN OVERBOARD** shows the words to say on VHF channel 16 and marks the spot. If
-your trip has a shore contact, it emails them after 35 seconds, unless you
+your trip has a shore contact, they get an email after 35 seconds, unless you
 cancel. That needs a GPS position and a connection. Without a trip or a shore
 contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
-From iPhone test build 12 and Android test build 13, the phone does not lock
-itself while the email is waiting. If you lock it or leave the app, the email goes
-out at once. If it cannot be sent then, the phone rings about 40 seconds later.
+From iPhone test build 12 and Android test build 14, our server gets the alert as
+soon as you start it, and emails your shore contact by itself:
+
+- **With a signal,** the email goes out even if your phone is locked, lost or dead
+  by then. The app says so once the server has the alert. If you leave the app, a
+  quiet notice reminds you that the alert is on.
+- **To stop it,** press **Cancel, False Alarm**. Closing the app does not cancel the
+  alert. Open it again: the alert is still there.
+- **If the email is already out,** your shore contact gets a second one that says
+  the alert was cancelled. Call them too.
+- **Without a signal,** the server does not have the alert, and the app says that
+  too. Keep it open. If you leave it, the phone rings within about 40 seconds.
+- **If you cancel without a signal,** the server may not hear of it. Keep the app
+  open until it says that the alert is cancelled. If you leave it before that, the
+  phone rings.
+
 The email gives the last position the phone had if GPS finds no better one in
 time. That one can be old or far off.
 
-Do not swipe the app away in the list of recent apps before the email is out. That
-ends the alert, and the email may never be sent. On Android, up to and including
-test build 13, the phone can stay silent too.
-
 <Warning>
-  In older builds the email does not leave a locked phone, and many iPhones lock
-  themselves after 30 seconds. Keep the app open and tap the screen now and then
-  until it says that the email went out.
+  In older builds the email needs your phone. Do not swipe the app away before the
+  email is out: that ends the alert, and the phone can stay silent. Up to iPhone
+  test build 11 and Android test build 12, the email does not leave a locked phone
+  either, and many iPhones lock themselves after 30 seconds. Keep the app open and
+  tap the screen now and then until it says that the email went out.
 </Warning>
 
 ## What can silence an alarm
