@@ -95,6 +95,18 @@ cancel. That needs a GPS position and a connection. Without a trip or a shore
 contact, nobody on shore is emailed. The app cannot call 911 or the Coast Guard.
 Call Mayday first.
 
+From iPhone test build 12 and Android test build 13, the email goes out at once if
+you lock the phone or leave the app, and the screen stays on until it is out. If
+it cannot be sent, the phone rings about 40 seconds after you lock it. The email
+gives the last position the phone had if GPS finds no better one in time. That one
+can be old or far off.
+
+<Callout type="warn">
+  In older builds the email does not leave a locked phone, and many iPhones lock
+  themselves after 30 seconds. Keep the app open until it says that the email went
+  out.
+</Callout>
+
 ## What can silence an alarm
 
 Allow notifications when the app asks. If they are off, alarms cannot sound or
@@ -113,6 +125,9 @@ show on a locked phone.
   test build 12 and Android test build 13. A phone with an empty battery cannot
   ring.
 - On any iPhone, silent mode and Do Not Disturb can mute the man overboard alarm.
+- On Android, do not set the app's battery use to **Restricted**. Once the phone is
+  locked, GPS then stops and no alarm rings, even on a charger. From test build 13
+  the app warns you. Older builds say nothing.
 - On an iPhone, Anchor Watch works with the phone locked only if location is set
   to **Always**. Otherwise the app warns you first. If you press **Start Anyway**,
   keep the app open. It keeps the screen on.
