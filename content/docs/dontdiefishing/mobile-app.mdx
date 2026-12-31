@@ -112,7 +112,8 @@ To stop an alert:
 
 - **Press Cancel, False Alarm,** and keep the app open until it says that the alert is
   cancelled. Until then the email may still go out. If you leave the app before that,
-  the phone reminds you, and rings if the server already has the alert.
+  it goes on trying for as long as it does with an alert. The phone reminds you, and
+  rings if the server already has the alert.
 - **If the email is already out,** your shore contact gets a second one that says the
   alert was cancelled. Call them too.
 - **Closing the app does not stop an alert.** Open it again within a day, and the alert
@@ -121,8 +122,9 @@ To stop an alert:
   alert or to call Mayday.
 
 If GPS finds no exact position in time, the email gives the last one the phone had, or
-a rough guess. That can be old or far off. From the same test builds, the email and the
-words for VHF say how far off a rough position may be.
+a rough guess. That can be old or far off. The email says when each position was
+recorded and how long ago that was. From the same test builds, the email and the words
+for VHF say how far off a rough position may be.
 
 <Callout type="warn">
   In older builds the email needs your phone. Keep the app open and tap the screen now
@@ -182,9 +184,11 @@ set it.
 arrive. See [Alerts](/dontdiefishing/alerts).
 
 **Sign Out** signs out this phone. First it tells you if tracks have not uploaded
-yet, and what it stops, such as Anchor Watch. Before iPhone test build 12 and
-Android test build 13, it also signs out your other devices. Pro, billing, NFC
-tags and account deletion are on the website.
+yet, and what it stops, such as Anchor Watch or an overboard alert. Cancel an overboard
+alert yourself before you sign out. If the email is already out, signing out may not
+tell your shore contacts that the alert was cancelled. Before iPhone test build 12 and
+Android test build 13, it also signs out your other devices. Pro, billing, NFC tags and
+account deletion are on the website.
 
 <Cards>
   <Card icon={<Route />} title="GPS tracks" href="/dontdiefishing/tracks">
