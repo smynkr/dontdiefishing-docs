@@ -34,7 +34,9 @@ lists the last known warnings, for a day. It tries again by itself every few
 minutes while you look at it. Without a saved copy you get an error.
 
 **When you are signed out without a signal**, the app shows what was saved on the
-phone, if your sites were: the last known warnings and your next trip. Before you leave the dock, open On-Water Copilot, go to **Offline** and
+phone, if your sites were: the last known warnings. From iPhone test build 13 and
+Android test build 15, it no longer names your next trip, because someone else may
+hold the phone. Before you leave the dock, open On-Water Copilot, go to **Offline** and
 press **Update**.
 
 ## Trips
@@ -99,11 +101,21 @@ says which of these is true:
 - **The server has the alert.** The email goes out even if your phone is locked, lost
   or dead by then, or has no signal any more. If you leave the app, a quiet notice
   reminds you that the alert is on.
-- **The server does not have the alert yet.** Keep the app open. If you lock the phone
-  or switch apps, the app goes on trying for a while: about 30 seconds on an iPhone,
-  about three minutes on Android. Do not swipe it away: an iPhone then stops trying at
-  once. If the server still does not have the alert, the phone rings within about 40
-  seconds.
+- **The server does not have the alert yet.** The phone tries again every few seconds.
+  Do not swipe the app away: an iPhone then stops trying at once, and Android ten
+  minutes after the start of the alert.
+
+If you lock the phone or switch apps before the server has the alert:
+
+| Your phone | What the app does |
+| --- | --- |
+| iPhone test build 13 or Android test build 15, and later | It keeps trying for as long as the alert is on. For that it uses your location, also if you allow it only while using the app. The phone rings once if the email is not out after 20 seconds, reminds you every 15 minutes that the alert is on, and says when the email is out. |
+| The same, but the app may not use your location (on an iPhone: your precise location), or battery use is **Restricted** on Android | As in the older builds below. The app then asks you to keep it open. |
+| iPhone test build 12 or Android test build 14 | It tries for about 30 seconds on an iPhone, about three minutes on Android. Then the phone rings, and you have to open the app. |
+
+The email says where your boat is when it goes out. If the alert began more than 10
+minutes before, it says that too, and that everyone may be back aboard. GPS uses your
+battery faster while an alert finds no signal, so end an alert that is over.
 
 To stop an alert:
 
