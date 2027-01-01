@@ -99,11 +99,28 @@ says which of these is true:
 - **The server has the alert.** The email goes out even if your phone is locked, lost
   or dead by then, or has no signal any more. If you leave the app, a quiet notice
   reminds you that the alert is on.
-- **The server does not have the alert yet.** Keep the app open. If you lock the phone
-  or switch apps, the app goes on trying for a while: about 30 seconds on an iPhone,
-  about three minutes on Android. Do not swipe it away: an iPhone then stops trying at
-  once. If the server still does not have the alert, the phone rings within about 40
-  seconds.
+- **The server does not have the alert yet.** From iPhone test build 13 and Android
+  test build 15, the app goes on trying for as long as the alert is on, also while the
+  phone is locked or you use another app. For that it uses your location in the
+  background, so keep location turned on. **While Using the App** is enough, and the
+  app stops using it as soon as the server has the alert or you end the alert.
+  Without your location, or in older builds, keep the app open: the app goes on
+  trying only for a while, about 30 seconds on an iPhone and about three minutes on
+  Android, then the phone rings within about 40 seconds to tell you.
+
+While the app goes on trying, it keeps the email up to date: each try carries the
+boat's position at that moment, and a better one takes the place of an old or rough
+position from when the alert began. The email leaves as soon as the phone has a
+signal again. From ten minutes on, it also says how long the alert has been on, and
+that everyone may be back aboard.
+
+With the location allowed, the phone does not ring for you to open the app while it
+tries. About 20 seconds after you leave the app, it says once that the email is not
+out yet, then repeats that quietly every 15 minutes, and says when the email has
+gone out. The ring comes only if the phone ends the app after all, which Android
+can do when the app's battery use is **Restricted**. Do not swipe the app away: an
+iPhone then stops trying at once, and Android stops ten minutes after the alert
+began.
 
 To stop an alert:
 
